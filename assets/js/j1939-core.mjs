@@ -31,7 +31,23 @@ export function hexBytes(raw, maximum = 1785) {
 }
 
 export function filterCheck(target, comparisons, options = {}) {
-  const base = canId(target);
+  return matchFilter(canId(target), comparisons, options);
+}
+
+export function filterCheckPgn(target, comparisons) {
+  const token = String(target).trim();
+  if (!/^(?:[0-9]{1,6}|0x[\da-f]{1,5})$/i.test(token)) throw new Error('Enter a decimal PGN or hexadecimal PGN with a 0x prefix, not a full CAN ID.');
+  const pgn = Number(token);
+  if (pgn > 0x3FFFF) throw new Error('PGN exceeds 18 bits (262143 or 0x3FFFF).');
+  const pf = (pgn >>> 8) & 255, pdu1 = pf < 240;
+  if (pdu1 && (pgn & 255)) throw new Error('A PDU1 PGN must end in a zero low byte. The destination is not part of the PGN.');
+  return matchFilter({
+    id: null, priority: null, reserved: (pgn >>> 17) & 1, dp: (pgn >>> 16) & 1,
+    pf, ps: pdu1 ? null : pgn & 255, sa: null, pdu1, pgn
+  }, comparisons, {});
+}
+
+function matchFilter(base, comparisons, options) {
   if (options.destination && !base.pdu1) throw new Error('Destination matching is only meaningful for PDU1. PDU2 PS is already part of the PGN.');
   let mask = base.pdu1 ? 0x03FF0000 : 0x03FFFF00;
   if (options.source) mask |= 0xFF;
@@ -39,7 +55,7 @@ export function filterCheck(target, comparisons, options = {}) {
   if (options.priority) mask |= 0x1C000000;
   const tokens = String(comparisons).trim().split(/[\s,]+/).filter(Boolean);
   if (!tokens.length || tokens.length > 240) throw new Error('Enter 1–240 comparison CAN IDs.');
-  const value = base.id & mask;
+  const value = (base.id ?? (base.pgn << 8)) & mask;
   const rows = tokens.map(token => {
     const fields = canId(token);
     const differences = [];

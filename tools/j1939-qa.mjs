@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { canId, hexBytes, filterCheck, diagnosticPayload, capture, bamAudit, bamDM1Audit, decodeName, claimAudit } from '../assets/js/j1939-core.mjs';
+import { canId, hexBytes, filterCheck, filterCheckPgn, diagnosticPayload, capture, bamAudit, bamDM1Audit, decodeName, claimAudit } from '../assets/js/j1939-core.mjs';
 
 let checks = 0;
 function test(name, run) { try { run(); checks += 1; } catch (error) { throw new Error(name, { cause: error }); } }
@@ -35,6 +35,45 @@ test('destination option', () => assert.equal(filterCheck('18EAFF00', '18EA8000'
 test('exact combined mask', () => assert.equal(filterCheck('18EAFF00', '18EAFF00', { source: true, destination: true, priority: true }).mask, '1FFFFFFF'));
 test('PDU2 destination rejected', () => reject(() => filterCheck('18FECA00', '18FECA00', { destination: true })));
 test('240 comparison limit', () => reject(() => filterCheck('18EAFF00', Array(241).fill('18EAFF00').join(' '))));
+test('known decimal PGN matches differing destination, priority and source', () => {
+  const result = filterCheckPgn('59904', '18EAFF00 0CEA8001 18ECFF00');
+  assert.deepEqual([result.mask, result.value, result.matches], ['03FF0000', '00EA0000', 2]);
+  assert.deepEqual(result.rows.map(row => [row.matches, row.differences]), [[true, 'none'], [true, 'none'], [false, 'PGN']]);
+  assert.deepEqual([result.base.id, result.base.priority, result.base.sa, result.base.ps], [null, null, null, null]);
+});
+test('known hexadecimal PDU2 PGN keeps group extension', () => {
+  const result = filterCheckPgn(' 0xFECA ', '18FECA01 0CFECB00 1AFECA00');
+  assert.deepEqual([result.mask, result.value, result.base.ps, result.matches], ['03FFFF00', '00FECA00', 202, 1]);
+});
+test('known PGN at PDU format boundary', () => {
+  assert.equal(filterCheckPgn('0xEF00', '18EFFF09').matches, 1);
+  assert.equal(filterCheckPgn('0xF0FF', '18F00109 18F0FF09').matches, 1);
+});
+test('known PGN retains both page bits', () => {
+  const result = filterCheckPgn('0x3EA00', '1BEAFF00 19EAFF00 1AEAFF00 18EAFF00');
+  assert.deepEqual([result.mask, result.value, result.matches, result.base.dp, result.base.reserved], ['03FF0000', '03EA0000', 1, 1, 1]);
+});
+test('known PGN zero and max', () => {
+  assert.equal(filterCheckPgn('0', '0000FF00 00010000').matches, 1);
+  assert.equal(filterCheckPgn('262143', '1FFFFFFF').value, '03FFFF00');
+});
+test('known PGN cannot contain a PDU1 destination', () => reject(() => filterCheckPgn('0xEA80', '18EA8001'), /zero low byte/));
+for (const invalid of ['262144', '0x40000', 'EA00', '18EAFF00', '0x18EAFF00', '-1', '+1', '6e4', '59904.0', '59,904', 'Infinity', '']) {
+  test(`reject malformed known PGN ${invalid}`, () => reject(() => filterCheckPgn(invalid, '18EAFF00')));
+}
+test('known PGN uses same comparison validation and bounds', () => {
+  assert.equal(filterCheckPgn('59904', Array(240).fill('18EAFF00').join(' ')).matches, 240);
+  reject(() => filterCheckPgn('59904', Array(241).fill('18EAFF00').join(' ')), /1–240/);
+  reject(() => filterCheckPgn('59904', '98EAFF00'), /exceeds 29 bits/);
+  reject(() => filterCheckPgn('59904', ' '), /1–240/);
+});
+test('known PGN agrees with prior PGN-only mask across both formats', () => {
+  for (const [pgn, target] of [['0xEA00', '0CEA8001'], ['0xFECA', '18FECA02'], ['0x3EA00', '1BEAFF00']]) {
+    const observed = '18EAFF00 0CEA8001 18FECA01 18FECB01 1BEAFF00';
+    const prior = filterCheck(target, observed), next = filterCheckPgn(pgn, observed);
+    assert.deepEqual([next.mask, next.value, next.rows], [prior.mask, prior.value, prior.rows]);
+  }
+});
 test('two DTC payload', () => {
   const result = diagnosticPayload(payload);
   assert.equal(result.codes.length, 2); assert.deepEqual(result.codes.map(code => [code.spn, code.fmi, code.oc, code.cm]), [[110, 5, 3, 0], [100, 1, 2, 0]]);

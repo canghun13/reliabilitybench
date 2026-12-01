@@ -1,4 +1,4 @@
-import { filterCheck, diagnosticPayload, bamDM1Audit, claimAudit, hex } from './j1939-core.mjs?v=20261119-dm1';
+import { filterCheck, filterCheckPgn, diagnosticPayload, bamDM1Audit, claimAudit, hex } from './j1939-core.mjs?v=20261201-pgn';
 
 const form = document.querySelector('[data-j1939-form]');
 const output = document.querySelector('[data-j1939-output]');
@@ -8,6 +8,7 @@ const reportDetails = report.closest('details');
 const copy = document.querySelector('[data-j1939-copy]');
 const print = document.querySelector('[data-j1939-print]');
 const mode = document.body.dataset.j1939;
+const filterKind = form.querySelector('#target-kind');
 let currentReport = '';
 let generation = 0;
 let reportWasOpen = false;
@@ -53,10 +54,22 @@ function invalidate(message = 'Inputs changed. Run the analysis to create a curr
   copy.disabled = true; print.disabled = true;
   document.body.classList.remove('j1939-ready');
 }
+function syncFilterTarget(reset = false) {
+  if (!filterKind) return;
+  const pgnOnly = !reset && filterKind.value === 'pgn';
+  form.querySelector('[data-filter-can]').hidden = pgnOnly;
+  form.querySelector('#target').disabled = pgnOnly;
+  form.querySelector('[data-filter-pgn]').hidden = !pgnOnly;
+  form.querySelector('#target-pgn').disabled = !pgnOnly;
+  form.querySelector('[data-filter-options]').hidden = pgnOnly;
+  form.querySelector('.j1939-checks').disabled = pgnOnly;
+}
 function render(result) {
   if (mode === 'filter') {
     status.textContent = `${result.matches} of ${result.rows.length} IDs match`;
-    paragraph(`PGN ${result.base.pgn} (0x${hex(result.base.pgn, 5)}), ${result.base.pdu1 ? 'PDU1: PS is destination' : 'PDU2: PS is group extension'}. Source 0x${hex(result.base.sa)}; priority ${result.base.priority}.`);
+    const pgnOnly = result.base.id === null;
+    paragraph(`PGN ${result.base.pgn} (0x${hex(result.base.pgn, 5)}), ${result.base.pdu1 ? 'PDU1: PS is destination' : 'PDU2: PS is group extension'}. ${pgnOnly ? 'PGN only: source and priority are ignored.' : `Source 0x${hex(result.base.sa)}; priority ${result.base.priority}.`}`);
+    if (pgnOnly) paragraph(`The value below is for the mask comparison, not a CAN ID to transmit.${result.base.pdu1 ? ' Destination is ignored.' : ' The group extension must match.'}`);
     element('pre', `Mask  0x${result.mask}\nValue 0x${result.value}\n(received ID & mask) === value`, output);
     if (result.base.reserved) paragraph('Reserved/page bit 25 is set. The mask preserves it; confirm the protocol revision and logger format.');
     table(['CAN ID (hex)', 'PGN (decimal)', 'SA (hex)', 'Priority', 'PS (hex)', 'Match', 'Different fields'], result.rows.map(row => [row.canId, row.pgn, row.source, row.priority, row.ps, row.matches ? 'Yes' : 'No', row.differences]));
@@ -111,7 +124,12 @@ function render(result) {
 
 form.addEventListener('input', () => invalidate());
 form.addEventListener('change', () => invalidate());
-form.addEventListener('reset', () => invalidate('Sample inputs restored. Run to analyze them.'));
+filterKind?.addEventListener('change', () => syncFilterTarget());
+form.addEventListener('reset', () => {
+  invalidate('Sample inputs restored. Run to analyze them.');
+  // The reset event runs before the browser restores the select's default.
+  syncFilterTarget(true);
+});
 form.addEventListener('submit', event => {
   event.preventDefault(); invalidate();
   try {
@@ -120,7 +138,9 @@ form.addEventListener('submit', event => {
     if (mode === 'filter') {
       const options = { source: data.has('source'), priority: data.has('priority'), destination: data.has('destination') };
       inputs.matchOptions = options;
-      result = filterCheck(data.get('target'), data.get('comparisons'), options);
+      result = data.get('targetKind') === 'pgn'
+        ? filterCheckPgn(data.get('targetPgn'), data.get('comparisons'))
+        : filterCheck(data.get('target'), data.get('comparisons'), options);
     }
     else if (mode === 'dm1') result = diagnosticPayload(data.get('payload'));
     else if (mode === 'bam') result = bamDM1Audit(data.get('capture'));
@@ -153,4 +173,5 @@ window.addEventListener('beforeprint', () => {
   else reportDetails.open = true;
 });
 window.addEventListener('afterprint', () => { reportDetails.open = currentReport ? reportWasOpen : false; });
+syncFilterTarget();
 invalidate('Sample ready. Run to analyze; no result is calculated until requested.');
