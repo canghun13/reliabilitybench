@@ -3030,3 +3030,74 @@ Each screen records primary user and recurring workflow; user problem and search
 - Nextmax3: compare later equal GSC windows and page-filtered J1939, exclude QA
   attribution; check new Coverage and Bing counting definitions; retain all new
   exclusions and revisit only with materially better source/workflow evidence.
+
+## 2026-12-01 — Existing PGN Filter upgrade / no new cluster
+
+- **EXISTING-UPGRADE GO — J1939 PGN Filter Mask Checker.** Choose Known PGN,
+  enter decimal or explicit 0x hex, then check the same recorded comparison IDs.
+  No synthetic source/priority/PDU1 destination, catalog, DBC, TX or device
+  configuration. Existing captured CAN ID, optional masks and default sample
+  unchanged. User can switch back with their optional selections retained.
+  PDU1 nonzero low byte rejected; PDU2 group extension and page bits kept.
+  Copy/Print target mode and current report recorded, inactive fields excluded;
+  mode/input change and Reset clear stale output. 59904 → 3/5, 0xFECA → 1/5.
+- Full record: `research/weekly-growth-review-2026-12-01.md`. Start local/
+  cached/actual main `c6dcebd24ec74643a91a72917dcf0dff75ceeec4`, ls-remote
+  before fetch, clean and 0/0. Five exact current references read, ZIP CSV
+  members directly, SHA-256 in review. Weekly task text SHA-identical to Nov24.
+- GSC August29–November28, chart39 clicks/3,643 impressions/1.070546%/
+  ~30.165358 weighted position. Query188 rows sum4/1,078, page97 rows sum41/4,140,
+  not interchangeable. Brand4/33 is the only exported clicked query, not all39.
+  Equal weeks November22–28 1/494/~27.68 versus November15–21 3/310/~21.63:
+  impressions+59.35%, clicks−2, avg. rank worse6.05, CTR0.968→0.202%.
+  November26–27 supplies262/494 impressions without page attribution.
+- J1939 7pages280/4 vs219/4, filter72/2/21.74 vs50/2/23.92. BAM28/0/11.86,
+  DM1 23/1/11.09. No broad lookup catalog demanded or known release effect.
+  PGN lookup14/55.93, 59904 4/8.75 are query evidence, not clicked-page joins.
+  Existing editorial priorities filter79 GO, Failure Rate66 hold (408/0, FIT
+  covered), K-out-of-N64 observe (167/6, no missing job). LORA111 vs84 impressions
+  around90–96th still distinct but uncleared scope, not a repair economics rewrite.
+- Coverage September4–November27 holds four discovered-not-indexed: OEE guide,
+  Weibull reference, Operating Profile hub, Machine State Log. Contact not on
+  this table; no live URL Inspection confirmation. 1970 missing; other reasons
+  and total-indexed unavailable. No site-side technical defect reproduced.
+- Bing Dec1 filename, periods absent. Pages76/1,615/44/~5.69, queries762/1,339/
+  44/~5.47. Export deltas pages+71/−3, keywords+48/−3 not matched-week rates.
+  B10 138/3, Duane120/5, MTBF122/4. Slovenian MTBF3impressions/4clicks persists,
+  no source count rewriting or user-count inference.
+- GA4 November3–30 active125/new120/16.32s/683 events. Listed source sessions
+  130 (Google8/Bing18/direct93); first-source Google6/Bing15, table sums123 not
+  headline125. Four J1939 tool titles145 views, November19 QA still inside the
+  current window, not organic demand. December1 QA synthetic visits to all
+  four J1939 tools fall outside this export and may affect later title views.
+- Expansion considered; prior exclusion set retained, no new discovery funnel
+  or invented candidate count. Stronger bounded existing gap selected. Current
+  Linux/CANedge field evidence, CSS and Tracom current competing functionality,
+  indexed practitioner discussion. Not a novelty or measured-volume claim.
+- Local 144 J1939 fixtures (124+20), static QA, all42 calculators/Parallel/
+  123 Failure Rate assertions, Operating Profile4, Intermittent Demand5 PASS.
+  Actual 40 local run/render states (filter two modes + 3 controls, eight
+  widths); mobile table scroll and current-report clipboard verified. Early
+  reset sync mismatch fixed and rechecked before push. Print/PDF native
+  preview unverified; report context/current state checked.
+- Code scope filter HTML, shared J1939 core/UI, fixtures. Versioned entry/module
+  imports; legacy cached markup compatibility retained. No CSS, generator,
+  sitemap, shell, footer/badge, GA4, URL/title/H1/canonical change. Footer blob
+  `51ba08263d2ceca4b3b88c3be2cc409765afe58a`. Sitemap110, IndexNow unconfigured/
+  unsubmitted. Inventory111 public/110 indexable/42 calculators/22 workflows/
+  17 Guide/13 Reference HTML. Last new cluster J1939 Oct16, prior broad NO-GO
+  Nov24, latest existing upgrade PGN Filter Dec1.
+- Implementation commit `5bf46b0502d90df830c2ad840d09749b681e786f` pushed.
+  Initial old JS/HTML resolved after Pages propagation. Production 27
+  Googlebot-UA URLs HTTP200/source match including new/old cache tags,
+  unchanged sitemap and HTTP→HTTPS redirect. Actual browser40 states (two
+  filter modes + BAM/DM1/Claim at eight widths) pass; overflow/offscreen/H1
+  overlap/console errors0. Live 59904 and 0xFECA, rejection paths, switch,
+  Copy1731 characters exact, Reset and rerun checked. 390px table scrolled
+ 197px without page overflow. Native Print/PDF preview remains unverified.
+  Viewport restored and local server stopped.
+- Closing research/handover commit only, normal push followed by actual
+  remote/fetch/local equality and 0/0 clean recorded in the final report.
+- Nextmax3: equal-period numeric PGN/filter trends separating Dec1 QA; track
+  Coverage and LORA without speculative edits; preserve exclusions and only
+  reopen genuinely distinct independent-task leads.

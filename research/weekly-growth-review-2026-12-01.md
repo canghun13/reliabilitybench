@@ -183,9 +183,35 @@ not repeated. No additional cluster, tool or landing page.
 
 ## Deployment and next state
 
-Production verification pending implementation push. Separate closing commit
-will record actual serving and final remote/local synchronization, without
-self-referential commit SHA.
+Implementation `5bf46b0502d90df830c2ad840d09749b681e786f`: normal push.
+[GitHub Pages run](https://github.com/canghun13/reliabilitybench/actions/runs/46563738265)
+was in progress during the initial check; changed URLs still served old
+source. After propagation, **27 production URLs HTTP200 and source-match**
+including filter HTML, both sets of versioned JS and unversioned equivalents,
+controls, robots/sitemap/footer and Coverage cases. HTTP→HTTPS apex passed.
+
+- Actual production browser saw both modes. Default legacy3/5, optional
+  destination2/5, PGN-only59904 3/5 and 0xFECA 1/5 with exact masks/values.
+  Full ID, PDU1 low byte and 18-bit overflow rejected without stale results.
+  Switching back restores prior optional settings; Reset, rerun and report
+  invalidation passed. Clipboard matched current1731-character report.
+- Production **40 actual width/run states** across filter two modes,
+  BAM/DM1/Claim and all eight widths listed above; no page overflow, header
+  overlap/offscreen form controls, invalid numeric output or console errors.
+  Keyboard scroll within the 390px table moved197px without page overflow.
+  Desktop result and mobile layout reviewed; result screenshot stored as
+  `j1939-known-pgn-production-result-2026-12-01.jpg`. Viewport restored,
+  local server stopped. Current report and Print enablement verified; no
+  native Print/PDF preview claimed.
+- Production QA used only synthetic examples, not user capture files. Visits
+  on December1 may enter future GA4 exports; do not count them as product
+  discovery. No consent/analytics changes.
+- Both static audits, all42 calculators with Parallel and123 Failure Rate
+  assertions,144 J1939 fixtures, four Operating Profile and five Intermittent
+  Demand fixtures passed after final local code. Diff and protected footer
+  hash verified. Research/handover closure is a normal separate commit; its
+  final actual/cached/local equality, 0/0 clean is reported after push, not
+  self-referenced in this file.
 
 Risks: no new high risk reproduced. Medium: sparse search and QA-distorted
 analytics, native print preview unverified. Low: external index timing and
