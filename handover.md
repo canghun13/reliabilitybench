@@ -3176,6 +3176,7 @@ Each screen records primary user and recurring workflow; user problem and search
   - 워크플로 도구 18개(J1939 4개 제외 — 이미 490~670단어): 예시 + 흔한 실수 + FAQ.
   - 가용도 가이드(3가지 가용도 예제, 시간 모델 표), 가이드 허브(읽기 순서), 레퍼런스 허브(질문별 표), 간헐수요 허브(실행 순서).
 - QA 결과: QA 스크립트 6개 PASS, 깨진 링크 0, sitemap 111. 로컬 Chrome 28페이지 × 4개 폭: 넘침 0·H1 1개·콘솔 오류 0. 본문 300단어 미만 페이지 70 → 11.
-- 남은 HIGH 위험: 0. MEDIUM: 0. LOW: 계산기 상단 공통 안내문(4종), 연락처 이메일 수신 여부 미확인.
+- 남은 HIGH 위험: 0. MEDIUM: 0. LOW: 계산기 상단 공통 안내문(4종; "in dimensionless" 같은 어색한 문장은 "Unit: …" 형식으로 수정), 연락처 이메일 수신 여부 미확인.
+- 배포 확인: 실사이트 B10 페이지에 시나리오·FAQ·Terms 링크 반영 확인.
 - 다음 추천 작업: 남은 허브 보강, GSC 확인 후 신청 판단.
 - commit: 이 기록과 같은 커밋.
