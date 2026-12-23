@@ -7,16 +7,17 @@
 - 운영 주체: 2026-12-23부터 Claude가 관리 (이전: Codex, 2026-07-22 ~ 2026-12-01).
 - 호스팅: GitHub Pages (Jekyll 기본 빌드, `_config.yml`의 `exclude`로 내부 문서 비공개 처리) + Cloudflare DNS. 도메인 `reliabilitybench.com`, www는 apex로 이동.
 - 인벤토리: 공개 HTML 111 (색인 110 + noindex 404). 도구 64 = 계산기 42 + 워크플로 도구 22, 워크스테이션 허브 11 + 전체 도구 허브 `/tools/`. 가이드 16 + 허브, 레퍼런스 12 + 허브. 소개·연락·개인정보 3.
-- GA4 `G-6Z73P5MMNS` 전 페이지. 동의(consent) 배너 없음: 동의가 필요한 지역을 대상으로 할지는 사용자 결정 사항.
+- GA4 `G-6Z73P5MMNS` 전 페이지. Google Consent Mode v2 기본값 적용: EEA·영국·스위스는 ad/analytics storage 기본 denied(쿠키 없음), 그 외 지역은 기본 허용. 동의 배너(CMP)는 AdSense 승인 후 AdSense "개인 정보 보호 및 메시지"의 GDPR 메시지를 켜면 그것이 동의 값을 갱신한다(Google 인증 CMP). 그 전까지 EEA 방문자는 거부 상태로 집계된다.
 - 공통 헤더/푸터: `partials/header.html`, `partials/footer.html`이 원본. **수정 후 반드시 `node tools/build-shell.mjs`** 로 111개 페이지에 정적으로 복사한다. `site-shell.js`는 정적 사본이 없을 때만 partial을 fetch한다.
 - `/tools/` 전체 도구 목록과 메인 도구 수: `node tools/build-tool-index.mjs` (각 도구는 자신을 링크하는 워크스테이션 허브에 속함; 허브에 없는 도구가 있으면 실패).
 - sitemap(lastmod 포함), OG/트위터 태그, llms.txt: `node tools/build-seo.mjs`.
 - QA (배포 전 전부 PASS 필수): `calculator-qa.mjs`(내부에서 parallel/failure-rate QA 포함), `final-site-qa.mjs`, `qa-check.mjs`, `intermittent-demand-qa.mjs`, `j1939-qa.mjs`, `operating-profile-qa.mjs`.
 - 보호 영역: 메인 페이지 푸터 **아래**의 디렉터리 뱃지 블록(사용자 직접 관리). 수정·삭제·이동 금지. 푸터 partial 자체는 일반 영역.
-- 비공개 처리된 파일: `handover.md`, `README.md`, `research/`, `tools/*.mjs` (저장소는 공개이므로 GitHub에서는 여전히 보인다).
-- 최근 지표(Codex 기록, 2026-08-29~11-28 GSC): 클릭 39 / 노출 3,643. "발견됨-색인 안 됨" 4건: OEE 가이드, Weibull 레퍼런스, 운전 프로파일 허브, Machine State Log → 12/23에 본문 보강·내부 링크 추가함. 재요청은 사용자가 GSC에서 수행.
-- 남은 사용자 결정: GA4 동의 배너 필요 여부, AdSense 신청 상태, Codex 주간 자동 작업이 남아 있다면 중지 여부.
-- 다음 추천: GSC에서 위 4개 URL 색인 재요청 → 2~4주 후 색인/노출 변화 확인. 신규 클러스터 확장보다 기존 페이지 색인·클릭 개선 우선.
+- 비공개 처리된 파일: `handover.md`, `README.md`, `research/`, `tools/*.mjs`. 저장소는 공개 유지로 결정(무료 GitHub Pages 조건, 문서에 비밀번호·키 등 민감정보 없음). 새 문서에도 계정 정보·토큰은 절대 넣지 않는다.
+- 최근 지표(Codex 기록, 2026-08-29~11-28 GSC): 클릭 39 / 노출 3,643. "발견됨-색인 안 됨" 4건: OEE 가이드, Weibull 레퍼런스, 운전 프로파일 허브, Machine State Log → 12/23에 본문 보강·내부 링크 추가함. GSC 수동 재요청은 하지 않기로 함(자연 재크롤 대기).
+- Codex는 이 사이트 작업에서 손을 뗐다(사용자 결정). 사이트 관리는 Claude만 한다.
+- 남은 사용자 결정: 없음. AdSense 승인 시 GDPR 메시지 활성화만 하면 된다.
+- 다음 추천: 2~4주 후 GSC 색인/노출 변화 확인. 신규 클러스터 확장보다 기존 페이지 색인·클릭 개선 우선.
 
 
 ## 1. 프로젝트 개요
@@ -3144,3 +3145,12 @@ Each screen records primary user and recurring workflow; user problem and search
 - 남은 LOW 위험: 계산기 상단 "Input definitions" 안내문은 4종 공통 문구(오류 아님). Repair vs Replace는 비할인 단순 비교(페이지에 명시).
 - 다음 추천 작업: GSC에서 색인 안 된 4개 URL 재요청, 2~4주 후 노출/색인 재확인.
 - commit: `44235f3` (구현) + 이 기록 커밋. 배포 확인: 실사이트에서 /tools/ 64개 목록, 모바일 푸터 Privacy 표시, OEE 성능률 초과 차단 동작, `/handover.md` 404(비공개 처리) 확인.
+
+## 2026-12-23 — 동의 모드 적용 및 운영 결정 정리
+
+- 작업 내용: 111개 페이지 GA4 스니펫에 Google Consent Mode v2 기본값 추가(EEA 30개국 + GB + CH: ad_storage, ad_user_data, ad_personalization, analytics_storage = denied, wait_for_update 500ms). 개인정보 처리방침에 동의 모드 설명과 갱신일 추가.
+- 결정: GSC 수동 재요청 안 함. 저장소 공개 유지(내부 문서는 사이트에서만 제외). Codex는 더 이상 이 사이트를 다루지 않음. 동의 배너는 AdSense 승인 후 AdSense GDPR 메시지로 처리.
+- QA 결과: final-site-qa, qa-check, calculator-qa PASS. GA4 config 호출 페이지당 1회 유지.
+- 남은 HIGH 위험: 0. 남은 MEDIUM 위험: 0 (AdSense 미승인 동안 EEA 트래픽은 GA4에서 모델링/누락 가능 — 의도된 동작). 남은 LOW 위험: 12/23 첫 기록의 LOW 항목 동일.
+- 다음 추천 작업: 2~4주 후 GSC 색인/노출 확인.
+- commit: 이 기록과 같은 커밋.
