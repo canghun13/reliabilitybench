@@ -23,7 +23,7 @@ for (const file of walk(root)) {
   const desc = (html.match(/<meta name="description" content="([^"]+)"/) || [])[1].replace(/&amp;/g, '&');
   pages.push({ url: urlFor(file), file, title, desc });
 }
-const order = u => { const p = u.replace(base, ''); return p === '/' ? '0' : /^\/(about|contact|privacy)/.test(p) ? '1' + p : p.endsWith('/') ? '2' + p : p.startsWith('/tools/') ? '3' + p : p.startsWith('/guides/') ? '4' + p : '5' + p; };
+const order = u => { const p = u.replace(base, ''); return p === '/' ? '0' : /^\/(about|contact|privacy|terms)/.test(p) ? '1' + p : p.endsWith('/') ? '2' + p : p.startsWith('/tools/') ? '3' + p : p.startsWith('/guides/') ? '4' + p : '5' + p; };
 pages.sort((a, b) => order(a.url).localeCompare(order(b.url)));
 writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${p.url}</loc><lastmod>${lastmod(p.file)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 const clean = t => t.replace(/\s*\|\s*ReliabilityBench$/, '');
@@ -38,6 +38,6 @@ ${section('Workstation hubs', p => p === '/' || (p.startsWith('/tools/') && p.en
 ${section('Calculators and workflow tools', p => p.startsWith('/tools/') && p.endsWith('.html'))}
 ${section('Guides', p => p.startsWith('/guides/') && p.endsWith('.html'))}
 ${section('Reference', p => p.startsWith('/reference/') && p.endsWith('.html'))}
-${section('About the site', p => /^\/(about|contact|privacy)\.html$/.test(p))}`;
+${section('About the site', p => /^\/(about|contact|privacy|terms)\.html$/.test(p))}`;
 writeFileSync(join(root, 'llms.txt'), llms.replace(/\n{3,}/g, '\n\n'));
 console.log(`SEO build: ${pages.length} sitemap URLs, llms.txt entries ${pages.length}.`);

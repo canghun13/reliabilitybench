@@ -127,4 +127,5 @@ Calculator inputs run locally in the visitor's browser. Results are general deci
 
 - [About ReliabilityBench | Engineering Tools with Context](https://reliabilitybench.com/about.html): Learn how ReliabilityBench approaches reliability, maintenance, downtime economics, and MRO planning tools.
 - [Contact ReliabilityBench](https://reliabilitybench.com/contact.html): Contact ReliabilityBench with calculator feedback, corrections, or content suggestions.
-- [Privacy Policy](https://reliabilitybench.com/privacy.html): ReliabilityBench privacy policy, including Google Analytics 4 use, cookies, contact email, and user choices.
+- [Privacy Policy](https://reliabilitybench.com/privacy.html): ReliabilityBench privacy policy: Google Analytics 4, Consent Mode, advertising cookies, contact email, and your choices.
+- [Terms of Use](https://reliabilitybench.com/terms.html): ReliabilityBench terms of use: educational engineering information, accuracy limits, data handling in browser-based tools, permitted use, and liability.

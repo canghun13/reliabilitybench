@@ -2,11 +2,22 @@
 
 ## 0. 현재 상태 요약 (최신: 2026-12-23, 관리: Claude)
 
+**현재 목표: Google AdSense 승인.** 아직 신청 전. 신청은 사용자가 결정하며, 신청 시점에 ads.txt·AdSense 코드·GDPR 메시지를 함께 처리한다.
+
+AdSense 준비 체크리스트 (2026-12-23 기준):
+- [x] 개인정보 처리방침: GA4, Consent Mode, 광고 쿠키(Google/제3자, 옵트아웃 링크) 고지
+- [x] 이용약관 `/terms.html`, 소개, 연락처(이메일) — 모든 페이지 푸터에서 HTML 링크로 접근
+- [x] 명확한 탐색: 정적 헤더/푸터, `/tools/` 전체 64개 목록, 허브별 안내, 깨진 링크 0
+- [x] 얇은 콘텐츠 정리: 본문 300단어 미만 페이지 70 → 11 (남은 것은 404·연락처·허브 일부)
+- [x] 모바일 레이아웃: 390px 포함 4개 폭에서 가로 넘침 0
+- [ ] 신청 시: `ads.txt`(pub ID 필요), AdSense 코드 삽입, "개인 정보 보호 및 메시지" GDPR 메시지 활성화
+- 참고: 연락처 이메일 `hello@reliabilitybench.com`이 실제 수신되는지는 사용자 확인 사항(코드로 확인 불가).
+
 이 절만 읽으면 현재 상태를 알 수 있도록 매 작업 후 갱신한다. 아래 1~12절은 원래 기획 문서, 그 아래는 날짜별 작업 기록이다.
 
 - 운영 주체: 2026-12-23부터 Claude가 관리 (이전: Codex, 2026-07-22 ~ 2026-12-01).
 - 호스팅: GitHub Pages (Jekyll 기본 빌드, `_config.yml`의 `exclude`로 내부 문서 비공개 처리) + Cloudflare DNS. 도메인 `reliabilitybench.com`, www는 apex로 이동.
-- 인벤토리: 공개 HTML 111 (색인 110 + noindex 404). 도구 64 = 계산기 42 + 워크플로 도구 22, 워크스테이션 허브 11 + 전체 도구 허브 `/tools/`. 가이드 16 + 허브, 레퍼런스 12 + 허브. 소개·연락·개인정보 3.
+- 인벤토리: 공개 HTML 112 (색인 111 + noindex 404). 도구 64 = 계산기 42 + 워크플로 도구 22, 워크스테이션 허브 11 + 전체 도구 허브 `/tools/`. 가이드 16 + 허브, 레퍼런스 12 + 허브. 소개·연락·개인정보·이용약관 4.
 - GA4 `G-6Z73P5MMNS` 전 페이지. Google Consent Mode v2 기본값 적용: EEA·영국·스위스는 ad/analytics storage 기본 denied(쿠키 없음), 그 외 지역은 기본 허용. 동의 배너(CMP)는 AdSense 승인 후 AdSense "개인 정보 보호 및 메시지"의 GDPR 메시지를 켜면 그것이 동의 값을 갱신한다(Google 인증 CMP). 그 전까지 EEA 방문자는 거부 상태로 집계된다.
 - 공통 헤더/푸터: `partials/header.html`, `partials/footer.html`이 원본. **수정 후 반드시 `node tools/build-shell.mjs`** 로 111개 페이지에 정적으로 복사한다. `site-shell.js`는 정적 사본이 없을 때만 partial을 fetch한다.
 - `/tools/` 전체 도구 목록과 메인 도구 수: `node tools/build-tool-index.mjs` (각 도구는 자신을 링크하는 워크스테이션 허브에 속함; 허브에 없는 도구가 있으면 실패).
@@ -16,8 +27,8 @@
 - 비공개 처리된 파일: `handover.md`, `README.md`, `research/`, `tools/*.mjs`. 저장소는 공개 유지로 결정(무료 GitHub Pages 조건, 문서에 비밀번호·키 등 민감정보 없음). 새 문서에도 계정 정보·토큰은 절대 넣지 않는다.
 - 최근 지표(Codex 기록, 2026-08-29~11-28 GSC): 클릭 39 / 노출 3,643. "발견됨-색인 안 됨" 4건: OEE 가이드, Weibull 레퍼런스, 운전 프로파일 허브, Machine State Log → 12/23에 본문 보강·내부 링크 추가함. GSC 수동 재요청은 하지 않기로 함(자연 재크롤 대기).
 - Codex는 이 사이트 작업에서 손을 뗐다(사용자 결정). 사이트 관리는 Claude만 한다.
-- 남은 사용자 결정: 없음. AdSense 승인 시 GDPR 메시지 활성화만 하면 된다.
-- 다음 추천: 2~4주 후 GSC 색인/노출 변화 확인. 신규 클러스터 확장보다 기존 페이지 색인·클릭 개선 우선.
+- 남은 사용자 결정: AdSense 신청 시점.
+- 다음 추천: 남은 300단어 미만 허브 보강, 2~4주 후 GSC 색인/노출 확인 후 AdSense 신청 판단. 신규 클러스터 확장보다 기존 페이지 품질 우선.
 
 
 ## 1. 프로젝트 개요
@@ -3153,4 +3164,18 @@ Each screen records primary user and recurring workflow; user problem and search
 - QA 결과: final-site-qa, qa-check, calculator-qa PASS. GA4 config 호출 페이지당 1회 유지.
 - 남은 HIGH 위험: 0. 남은 MEDIUM 위험: 0 (AdSense 미승인 동안 EEA 트래픽은 GA4에서 모델링/누락 가능 — 의도된 동작). 남은 LOW 위험: 12/23 첫 기록의 LOW 항목 동일.
 - 다음 추천 작업: 2~4주 후 GSC 색인/노출 확인.
+- commit: 이 기록과 같은 커밋.
+
+## 2026-12-23 — AdSense 승인 목표 작업 1차
+
+- 작업 내용: 목표를 AdSense 승인으로 설정(사용자). 정책 페이지와 콘텐츠 깊이 보강.
+- 추가/수정 페이지:
+  - 신규 `/terms.html`(이용약관). 푸터 Operations에 Terms 링크(build-shell로 112개 페이지 반영), sitemap/llms 포함.
+  - `privacy.html`: "Advertising and cookies" 절(Google 광고 쿠키 고지, Ads Settings·aboutads.info·Google 파트너 사이트 정책 링크, EEA/UK/CH 동의 문구). 설명문 갱신.
+  - 계산기 42개 전부: 두 번째 실무 시나리오 + 흔한 실수 + FAQ 2개(`section.deep[data-deep="1"]`). 모든 수치는 Python으로 계산해 검증.
+  - 워크플로 도구 18개(J1939 4개 제외 — 이미 490~670단어): 예시 + 흔한 실수 + FAQ.
+  - 가용도 가이드(3가지 가용도 예제, 시간 모델 표), 가이드 허브(읽기 순서), 레퍼런스 허브(질문별 표), 간헐수요 허브(실행 순서).
+- QA 결과: QA 스크립트 6개 PASS, 깨진 링크 0, sitemap 111. 로컬 Chrome 28페이지 × 4개 폭: 넘침 0·H1 1개·콘솔 오류 0. 본문 300단어 미만 페이지 70 → 11.
+- 남은 HIGH 위험: 0. MEDIUM: 0. LOW: 계산기 상단 공통 안내문(4종), 연락처 이메일 수신 여부 미확인.
+- 다음 추천 작업: 남은 허브 보강, GSC 확인 후 신청 판단.
 - commit: 이 기록과 같은 커밋.
