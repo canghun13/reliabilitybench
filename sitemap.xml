@@ -24,9 +24,11 @@
   <url><loc>https://reliabilitybench.com/tools/asset-id-convention-builder.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/asset-register-completeness-checker.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/b10-life-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://reliabilitybench.com/tools/b10d-mttfd-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/cmms-migration-readiness-planner.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/coffin-manson-acceleration-factor-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/croston-sba-tsb-forecast-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://reliabilitybench.com/tools/crow-amsaa-duane-plot-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/downtime-cost-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/duane-mtbf-projection-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/economic-order-quantity-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -61,6 +63,7 @@
   <url><loc>https://reliabilitybench.com/tools/mttf-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/mttr-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/no-fault-found-history-screener.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://reliabilitybench.com/tools/norris-landzberg-acceleration-factor-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/oee-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/operational-availability-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/parallel-system-reliability-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -74,12 +77,14 @@
   <url><loc>https://reliabilitybench.com/tools/repair-vs-replace-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/safety-stock-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/schedule-compliance-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://reliabilitybench.com/tools/series-parallel-availability-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/series-system-reliability-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/spare-parts-reorder-point-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/stockout-censored-demand-auditor.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/system-availability-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/temperature-humidity-acceleration-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/threshold-excursion-duration-analyzer.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://reliabilitybench.com/tools/weibull-failure-suspension-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/weibull-reliability-calculator.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/work-order-closeout-quality-checker.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://reliabilitybench.com/tools/wrench-time-calculator.html</loc><lastmod>2026-12-23</lastmod></url>

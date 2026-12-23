@@ -7,7 +7,7 @@
 AdSense 준비 체크리스트 (2026-12-23 기준):
 - [x] 개인정보 처리방침: GA4, Consent Mode, 광고 쿠키(Google/제3자, 옵트아웃 링크) 고지
 - [x] 이용약관 `/terms.html`, 소개, 연락처(이메일) — 모든 페이지 푸터에서 HTML 링크로 접근
-- [x] 명확한 탐색: 정적 헤더/푸터, `/tools/` 전체 64개 목록, 허브별 안내, 깨진 링크 0
+- [x] 명확한 탐색: 정적 헤더/푸터, `/tools/` 전체 69개 목록, 허브별 안내, 깨진 링크 0
 - [x] 얇은 콘텐츠 정리: 본문 300단어 미만 페이지 70 → 11 (남은 것은 404·연락처·허브 일부)
 - [x] 모바일 레이아웃: 390px 포함 4개 폭에서 가로 넘침 0
 - [ ] 신청 시: `ads.txt`(pub ID 필요), AdSense 코드 삽입, "개인 정보 보호 및 메시지" GDPR 메시지 활성화
@@ -17,18 +17,24 @@ AdSense 준비 체크리스트 (2026-12-23 기준):
 
 - 운영 주체: 2026-12-23부터 Claude가 관리 (이전: Codex, 2026-07-22 ~ 2026-12-01).
 - 호스팅: GitHub Pages (Jekyll 기본 빌드, `_config.yml`의 `exclude`로 내부 문서 비공개 처리) + Cloudflare DNS. 도메인 `reliabilitybench.com`, www는 apex로 이동.
-- 인벤토리: 공개 HTML 112 (색인 111 + noindex 404). 도구 64 = 계산기 42 + 워크플로 도구 22, 워크스테이션 허브 11 + 전체 도구 허브 `/tools/`. 가이드 16 + 허브, 레퍼런스 12 + 허브. 소개·연락·개인정보·이용약관 4.
+- 인벤토리: 공개 HTML 117 (색인 대상 116 + noindex 404). 도구 69 = 계산기 47 + 워크플로 도구 22, 워크스테이션 허브 11 + 전체 도구 허브 `/tools/`. 가이드 16 + 허브, 레퍼런스 12 + 허브. 소개·연락·개인정보·이용약관 4.
 - GA4 `G-6Z73P5MMNS` 전 페이지. Google Consent Mode v2 기본값 적용: EEA·영국·스위스는 ad/analytics storage 기본 denied(쿠키 없음), 그 외 지역은 기본 허용. 동의 배너(CMP)는 AdSense 승인 후 AdSense "개인 정보 보호 및 메시지"의 GDPR 메시지를 켜면 그것이 동의 값을 갱신한다(Google 인증 CMP). 그 전까지 EEA 방문자는 거부 상태로 집계된다.
 - 공통 헤더/푸터: `partials/header.html`, `partials/footer.html`이 원본. **수정 후 반드시 `node tools/build-shell.mjs`** 로 111개 페이지에 정적으로 복사한다. `site-shell.js`는 정적 사본이 없을 때만 partial을 fetch한다.
 - `/tools/` 전체 도구 목록과 메인 도구 수: `node tools/build-tool-index.mjs` (각 도구는 자신을 링크하는 워크스테이션 허브에 속함; 허브에 없는 도구가 있으면 실패).
 - sitemap(lastmod 포함), OG/트위터 태그, llms.txt: `node tools/build-seo.mjs`.
-- QA (배포 전 전부 PASS 필수): `calculator-qa.mjs`(내부에서 parallel/failure-rate QA 포함), `final-site-qa.mjs`, `qa-check.mjs`, `intermittent-demand-qa.mjs`, `j1939-qa.mjs`, `operating-profile-qa.mjs`.
+- QA (배포 전 전부 PASS 필수): `calculator-qa.mjs`(내부에서 parallel/failure-rate QA 포함), `final-site-qa.mjs`, `qa-check.mjs`, `intermittent-demand-qa.mjs`, `j1939-qa.mjs`, `operating-profile-qa.mjs`, `reliability-data-qa.mjs`.
+- 데이터 입력형 도구 7개(Crow-AMSAA, Weibull 적합, 직병렬 가용도, B10D, Norris-Landzberg, Series, B10)는 `assets/js/reliability-data-core.mjs`(계산) + `reliability-data-tools.mjs`(화면) + `assets/css/reliability-data.css`를 공유한다. 수정 시 HTML의 `?v=` 값과 tools 파일 안 core import의 `?v=`를 함께 올린다.
+- 제목·라벨·표머리에 그리스 문자를 쓰면 `<span class="sym">β</span>`로 감싼다(대문자 CSS가 β→B, η→H로 바꾼다).
 - 보호 영역: 메인 페이지 푸터 **아래**의 디렉터리 뱃지 블록(사용자 직접 관리). 수정·삭제·이동 금지. 푸터 partial 자체는 일반 영역.
 - 비공개 처리된 파일: `handover.md`, `README.md`, `research/`, `tools/*.mjs`. 저장소는 공개 유지로 결정(무료 GitHub Pages 조건, 문서에 비밀번호·키 등 민감정보 없음). 새 문서에도 계정 정보·토큰은 절대 넣지 않는다.
-- 최근 지표(Codex 기록, 2026-08-29~11-28 GSC): 클릭 39 / 노출 3,643. "발견됨-색인 안 됨" 4건: OEE 가이드, Weibull 레퍼런스, 운전 프로파일 허브, Machine State Log → 12/23에 본문 보강·내부 링크 추가함. GSC 수동 재요청은 하지 않기로 함(자연 재크롤 대기).
+- 최근 지표(2026-12-23 자료): GSC 3개월 클릭 42 / 노출 4,753 / CTR 0.88%. 최근 28일 노출 2,052(직전 28일 909), 클릭 8 → 8. Bing 클릭 44 / 노출 1,570(페이지 기준, 기간 미표시).
+- 색인 문제(GSC): "크롤링됨-미색인" 6건(hazard-rate, maintenance-roi, mttr, series, system-availability 계산기, downtime-cost 가이드)은 마지막 크롤링이 모두 2026-07-23, 즉 보강 전 버전 기준. "발견됨-미색인" 4건(OEE 가이드, Weibull 레퍼런스, 운전 프로파일 허브, Machine State Log)은 아직 크롤링 안 됨. 수동 재요청 안 함(사용자 결정), 다음 자료에서 재크롤링 여부 확인.
+- GA4 주의: 28일 활성 238명 중 direct 213, 싱가포르 124, 대부분 이탈률 100%. 봇 의심 트래픽이며 실제 검색 세션은 약 24. 직접 유입 수치를 성장 근거로 쓰지 말 것. AdSense 게재 후에는 무효 트래픽 위험 요소.
 - Codex는 이 사이트 작업에서 손을 뗐다(사용자 결정). 사이트 관리는 Claude만 한다.
 - 남은 사용자 결정: AdSense 신청 시점.
-- 다음 추천: 남은 300단어 미만 허브 보강, 2~4주 후 GSC 색인/노출 확인 후 AdSense 신청 판단. 신규 클러스터 확장보다 기존 페이지 품질 우선.
+- 전략(사용자 지시, 변경 금지): 공격적 확장 + 롱테일. 다만 할 것이 없으면 억지로 만들지 않는다.
+- 확장 방법: 낯선 새 분야를 찾기보다 GSC/Bing 검색어 중 "들어오는데 받아줄 기능이 없는" 것을 먼저 찾는다. 계산기 하나로 끝나는 일반 키워드(MTBF/OEE calculator, 순위 80~90위)는 추격하지 않는다.
+- 다음 추천: 다음 주간 자료에서 신규 5개 페이지 색인·노출 확인. 아래 12/23 주간 기록의 보류 후보를 새 검색어 근거와 대조.
 
 
 ## 1. 프로젝트 개요
@@ -3185,4 +3191,21 @@ Each screen records primary user and recurring workflow; user problem and search
 
 - 작업 내용: 사용자 요청으로 `hello@reliabilitybench.com` → `canghun13@naver.com` (contact.html, privacy.html, terms.html의 표시 텍스트와 mailto 링크 모두).
 - QA 결과: final-site-qa, qa-check PASS. 사이트에 이전 주소 남은 곳 0.
+- commit: 이 기록과 같은 커밋.
+
+## 2026-12-23 — 주간 작업: 데이터 입력형 신뢰성 도구 5개 신규 + 기존 강화
+
+- 판단 근거: Bing Duane 가이드 125노출/5클릭, B10 117/3, 시스템 가용도 112/2, RBD 가이드 98/2, Coffin-Manson 48/4. GSC ALT 허브 236노출, parallel 597/9, failure-rate 577/1(순위 8.9). 검색어에는 여러 부품 MTBF/MTTR로 시스템 가용도 계산, Duane K 구하기, MTBF→B10, MTTFd, 열사이클 주파수·온도 조건이 있었으나 기존 도구는 단일 값 또는 두 점 입력만 지원했다.
+- 신규(계산기 47개로 증가):
+  - `/tools/crow-amsaa-duane-plot-calculator.html` — 고장 시각 전체 적합, 편향 보정, 90% 구간, Laplace 검정, Duane 비교, 그래프, 미래 고장 예측.
+  - `/tools/weibull-failure-suspension-calculator.html` — 고장+미고장 데이터로 β/η, MLE와 순위회귀 비교, 구간, B10, 확률지.
+  - `/tools/series-parallel-availability-calculator.html` — 부품별 MTBF/MTTR, k-of-n 블록, 연간 정지시간, 병목 블록.
+  - `/tools/b10d-mttfd-calculator.html` — ISO 13849-1 B10D→MTTFD, T10D, 채널 합산, 2채널 대칭화. PL/PFH 판정은 의도적으로 제외.
+  - `/tools/norris-landzberg-acceleration-factor-calculator.html` — SnPb/SAC 상수 비교. Pan 상수는 AF 3.5 이하에서만 맞는다는 원문 경고 표시.
+- 기존 강화: series(3개 고정 → 1~40블록 + 병렬/k-of-n), B10(η·β 전용 → Bx, MTTF/MTBF, L10 입력), failure-rate 제목·설명(FIT/MTBF 변환 명시), OEE 가이드(starved/blocked·계획정지 분류표), Duane 가이드(손으로 그리기, 시험 단축 영향), RBD·가용도 가이드, 허브 3개, 레퍼런스 3개, 시스템 가용도 FAQ.
+- 결함 수정: 대문자 CSS 때문에 제목·라벨의 β/η가 B/H로 보이던 문제(기존 페이지 5개 포함).
+- 경쟁 판단: B10D는 상위 결과가 제조사 설명 위주. 직병렬 가용도는 설명 글 위주. Crow-AMSAA와 Norris-Landzberg는 MetricGate가 직접 경쟁이라 방법 비교·경고·입력 즉시 그래프로 차별화. 과거 Crow-AMSAA 보류 판단은 Bing 검색어 근거가 쌓여 재개했다.
+- 보류/기각: HTOL FIT(Analog Devices·TI 무료 도구 존재), Poisson 예비품 수(Reliability Analytics Toolkit 등 무료 도구 3개 이상), LORA(노출 124 내외지만 90위권, 군수 분석 범위), "reliability workbench"(타사 제품명이라 추격 안 함), MTBF 신뢰구간(신뢰성 실증 제외군과 겹침, 근거 부족).
+- 검증: Weibull은 NIST 8.4.1.3(β 1.7208, η 606.5280)과 scipy 독립 계산 일치. Crow-AMSAA는 NIST 8.4.5.2(MTBF 310.234) 일치. QA 7개 PASS, 깨진 링크 0. 23페이지 × 1440/1024/768/390/360px 넘침 0, 스크립트 오류 0.
+- 남은 HIGH 위험: 0. MEDIUM: 신규 페이지 색인 여부 미확인. LOW: B10D 페이지는 안전 관련 주제라 규격 개정 시 문구 재확인 필요.
 - commit: 이 기록과 같은 커밋.

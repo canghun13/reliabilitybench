@@ -48,3 +48,5 @@ body[data-calc="arrheniusAcceleration"] .formula+h2,body[data-calc="inversePower
 /* Plain tables in guides, references and hubs share the data-table treatment */
 .prose>table{width:100%;border-collapse:collapse;margin:18px 0 24px;font-size:.9rem}.prose>table th,.prose>table td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}.prose>table th{background:var(--ink);color:var(--lime);font:800 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}.prose>table tr:nth-child(even) td{background:#dde4e1}.prose>table td:first-child{font-weight:800}
 @media(max-width:700px){.prose>table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.84rem}.prose>table th,.prose>table td{min-width:120px;padding:9px 8px}.prose>table td:first-child,.prose>table th:first-child{min-width:84px}}
+/* Greek symbols must keep their case inside uppercase labels and headings */
+.sym{text-transform:none}

@@ -1,0 +1,16 @@
+/* Data-entry reliability tools: plots, block tables, and result details. */
+.workflow-field[hidden],.rb-details[hidden]{display:none}
+.workflow-field textarea.rb-rows{min-height:150px;white-space:pre;overflow-x:auto;font-size:14px}
+.workflow-output tbody th{width:52%;font:700 11px/1.4 var(--mono);letter-spacing:0;text-transform:none}
+.workflow-output .workflow-score{overflow-wrap:normal;text-transform:none}
+.rb-table .data-table th{text-transform:none;letter-spacing:.02em;font-size:11px}
+.prose .formula+h2{margin-top:34px}
+.rb-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:24px;background:var(--surface);border-bottom:2px solid var(--ink)}
+.rb-details>*:only-child{grid-column:1/-1}
+.rb-figure{margin:0;min-width:0}.rb-plot{display:block;width:100%;height:auto;max-width:640px}
+.rb-plot text{font:12px var(--mono);fill:var(--muted)}.rb-plot .axis{fill:var(--ink);font-weight:700}
+.rb-plot .grid{stroke:#ccd6d3;stroke-width:1}.rb-plot .fit{fill:none;stroke:var(--cyan);stroke-width:2.5}.rb-plot .dot{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.rb-table{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}.rb-table caption{text-align:left;font-weight:800;margin-bottom:10px}.rb-table td,.rb-table th{overflow-wrap:break-word}
+[data-rb-copy]:disabled{opacity:.5;cursor:default}
+@media(max-width:900px){.rb-details{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.rb-details{margin-left:-16px;margin-right:-16px;padding:20px 16px}.rb-table .data-table.wide{min-width:430px}.rb-plot text{font-size:14px}}

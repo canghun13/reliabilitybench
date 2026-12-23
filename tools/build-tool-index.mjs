@@ -16,7 +16,7 @@ const groups = order.map(slug => {
   const main = hub.slice(hub.indexOf('<main'), end);
   const links = [...new Set([...main.matchAll(/href="([^"#]+)"/g)].map(m => new URL(m[1], `https://x/tools/${slug}/`).pathname))].filter(u => allTools.includes(u));
   const own = links.filter(u => !assigned.has(u)); own.forEach(u => assigned.add(u));
-  const items = own.map(u => { const h = read(u.slice(1)); if (/<body data-calc="/.test(h)) calculators++; return `<li><a href="${u}">${esc(title(h))}</a></li>`; }).join('');
+  const items = own.map(u => { const h = read(u.slice(1)); if (/<body data-(?:rb-)?calc="/.test(h)) calculators++; return `<li><a href="${u}">${esc(title(h))}</a></li>`; }).join('');
   return `<section><h3><a href="/tools/${slug}/">${esc(title(hub))}</a></h3><ul>${items}</ul></section>`;
 });
 const missing = allTools.filter(u => !assigned.has(u));

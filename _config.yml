@@ -15,3 +15,4 @@ exclude:
   - tools/operating-profile-qa.mjs
   - tools/parallel-qa.mjs
   - tools/qa-check.mjs
+  - tools/reliability-data-qa.mjs

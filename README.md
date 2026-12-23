@@ -29,6 +29,7 @@ node tools/qa-check.mjs
 node tools/intermittent-demand-qa.mjs
 node tools/j1939-qa.mjs
 node tools/operating-profile-qa.mjs
+node tools/reliability-data-qa.mjs
 ```
 
 All must pass. Do not change the directory-badge block below the homepage footer; it is managed by the site owner.
