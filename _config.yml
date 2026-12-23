@@ -1,0 +1,17 @@
+# GitHub Pages (Jekyll) publishes the repository root. Keep working documents,
+# research notes, and QA/build scripts in the repository but off the public site.
+exclude:
+  - handover.md
+  - README.md
+  - research
+  - tools/build-seo.mjs
+  - tools/build-shell.mjs
+  - tools/build-tool-index.mjs
+  - tools/calculator-qa.mjs
+  - tools/failure-rate-qa.mjs
+  - tools/final-site-qa.mjs
+  - tools/intermittent-demand-qa.mjs
+  - tools/j1939-qa.mjs
+  - tools/operating-profile-qa.mjs
+  - tools/parallel-qa.mjs
+  - tools/qa-check.mjs

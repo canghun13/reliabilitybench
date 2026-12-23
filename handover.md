@@ -1,5 +1,24 @@
 # ReliabilityBench Handover
 
+## 0. 현재 상태 요약 (최신: 2026-12-23, 관리: Claude)
+
+이 절만 읽으면 현재 상태를 알 수 있도록 매 작업 후 갱신한다. 아래 1~12절은 원래 기획 문서, 그 아래는 날짜별 작업 기록이다.
+
+- 운영 주체: 2026-12-23부터 Claude가 관리 (이전: Codex, 2026-07-22 ~ 2026-12-01).
+- 호스팅: GitHub Pages (Jekyll 기본 빌드, `_config.yml`의 `exclude`로 내부 문서 비공개 처리) + Cloudflare DNS. 도메인 `reliabilitybench.com`, www는 apex로 이동.
+- 인벤토리: 공개 HTML 111 (색인 110 + noindex 404). 도구 64 = 계산기 42 + 워크플로 도구 22, 워크스테이션 허브 11 + 전체 도구 허브 `/tools/`. 가이드 16 + 허브, 레퍼런스 12 + 허브. 소개·연락·개인정보 3.
+- GA4 `G-6Z73P5MMNS` 전 페이지. 동의(consent) 배너 없음: 동의가 필요한 지역을 대상으로 할지는 사용자 결정 사항.
+- 공통 헤더/푸터: `partials/header.html`, `partials/footer.html`이 원본. **수정 후 반드시 `node tools/build-shell.mjs`** 로 111개 페이지에 정적으로 복사한다. `site-shell.js`는 정적 사본이 없을 때만 partial을 fetch한다.
+- `/tools/` 전체 도구 목록과 메인 도구 수: `node tools/build-tool-index.mjs` (각 도구는 자신을 링크하는 워크스테이션 허브에 속함; 허브에 없는 도구가 있으면 실패).
+- sitemap(lastmod 포함), OG/트위터 태그, llms.txt: `node tools/build-seo.mjs`.
+- QA (배포 전 전부 PASS 필수): `calculator-qa.mjs`(내부에서 parallel/failure-rate QA 포함), `final-site-qa.mjs`, `qa-check.mjs`, `intermittent-demand-qa.mjs`, `j1939-qa.mjs`, `operating-profile-qa.mjs`.
+- 보호 영역: 메인 페이지 푸터 **아래**의 디렉터리 뱃지 블록(사용자 직접 관리). 수정·삭제·이동 금지. 푸터 partial 자체는 일반 영역.
+- 비공개 처리된 파일: `handover.md`, `README.md`, `research/`, `tools/*.mjs` (저장소는 공개이므로 GitHub에서는 여전히 보인다).
+- 최근 지표(Codex 기록, 2026-08-29~11-28 GSC): 클릭 39 / 노출 3,643. "발견됨-색인 안 됨" 4건: OEE 가이드, Weibull 레퍼런스, 운전 프로파일 허브, Machine State Log → 12/23에 본문 보강·내부 링크 추가함. 재요청은 사용자가 GSC에서 수행.
+- 남은 사용자 결정: GA4 동의 배너 필요 여부, AdSense 신청 상태, Codex 주간 자동 작업이 남아 있다면 중지 여부.
+- 다음 추천: GSC에서 위 4개 URL 색인 재요청 → 2~4주 후 색인/노출 변화 확인. 신규 클러스터 확장보다 기존 페이지 색인·클릭 개선 우선.
+
+
 ## 1. 프로젝트 개요
 
 - 프로젝트명: ReliabilityBench
@@ -140,35 +159,27 @@ HVAC Tools Hub 및 PlasticsCalc와 구조/디자인/콘텐츠 인상을 확실�
 
 ---
 
-## 5. 권장 디렉터리 구조
+## 5. 디렉터리 구조 (실제, 2026-12-23 기준)
 
 ```text
 /
-├─ index.html
-├─ about.html
-├─ contact.html
-├─ privacy.html
-├─ robots.txt
-├─ sitemap.xml
-├─ llms.txt
-├─ CNAME
-├─ README.md
-├─ handover.md
+├─ index.html, about.html, contact.html, privacy.html, 404.html
+├─ robots.txt, sitemap.xml, llms.txt, CNAME, _config.yml
+├─ README.md, handover.md          (사이트에서 제외)
 ├─ assets/
-│  ├─ css/
-│  │  └─ style.css
-│  ├─ js/
-│  │  ├─ common.js
-│  │  └─ calculators/
-│  └─ icons/
-├─ partials/
-│  ├─ header.html
-│  └─ footer.html
-├─ tools/
-├─ guides/
-├─ reference/
-└─ compare/
+│  ├─ css/   site.css, logo-system.css, failure-rate.css, parallel.css, j1939.css
+│  ├─ js/    site-shell.js, calculators/{engine,failure-rate,parallel}.js,
+│  │         cmms-data-tools.js, intermittent-*-tools.js, operating-profile-tools.js,
+│  │         j1939-core.mjs, j1939-tools.mjs
+│  └─ icons/ favicon.svg, og-image.png
+├─ partials/ header.html, footer.html   (원본; build-shell로 각 페이지에 복사)
+├─ tools/    도구 64 + 허브 12, build-*.mjs, *-qa.mjs (사이트에서 제외)
+├─ guides/   가이드 16 + 허브
+├─ reference/ 레퍼런스 12 + 허브
+└─ research/ 주간 리뷰 기록 (사이트에서 제외)
 ```
+
+(원래 기획의 `style.css`, `common.js`, `compare/`는 만들지 않았다.)
 
 ---
 
@@ -275,10 +286,10 @@ ReliabilityBench는 기존 프로젝트와 완전히 다른 시각 체계를 사
 
 ## 9. Analytics / Search Console
 
-GA4 Measurement ID는 생성 후 이 문서에 추가한다.
+GA4 Measurement ID:
 
 ```text
-GA4: TBD
+GA4: G-6Z73P5MMNS
 GSC: Domain Property - reliabilitybench.com
 ```
 
@@ -334,10 +345,7 @@ GA 스크립트는 공통 구조에서 누락 없이 전체 공개 페이지에 
 
 ## 12. 현재 상태
 
-- 도메인 확정: `reliabilitybench.com`
-- 니치 확정: Reliability & Maintenance Engineering Tools
-- 초기 구조 준비 단계
-- 다음 작업: GitHub repo 생성 및 1차 구축 시작
+맨 위 "0. 현재 상태 요약"을 본다.
 
 ---
 
@@ -3101,3 +3109,38 @@ Each screen records primary user and recurring workflow; user problem and search
 - Nextmax3: equal-period numeric PGN/filter trends separating Dec1 QA; track
   Coverage and LORA without speculative edits; preserve exclusions and only
   reopen genuinely distinct independent-task leads.
+
+---
+
+## 2026-12-23 — Claude 인수 후 전체 점검 및 일괄 수정
+
+- 작업 내용: Codex에서 관리 이관. 저장소·실사이트 대조(일치 확인, 마지막 커밋 `8eca9b4` 12/01), 전체 점검 후 발견 항목 일괄 수정.
+- 계산 수정:
+  - OEE: 성능률 100% 초과 입력 차단(이상 사이클 × 생산량 > 가동시간이면 원인 안내). 기존에는 OEE 100% 초과 가능.
+  - Arrhenius / 온습도 가속계수: 켈빈 입력 안내(K = °C + 273.15), 사용 온도 173.15 K 미만 거부(섭씨 오입력 방지), 페이지에 변환 설명 추가.
+  - Safety Stock: 표시값 올림(30.24 → 31 units, 원값은 메시지에 표시). 페이지 예시 문구 수정.
+  - Series: 3개 미만이면 1 입력 안내, 3개 초과 시 처리 방법 안내.
+  - 오류 메시지: 계산기별 `invalidText` 지원(engine.js).
+  - calculator-qa.mjs에 위 경계 테스트 5개 추가.
+- 구조/링크:
+  - 헤더·푸터를 모든 페이지에 정적으로 삽입(`tools/build-shell.mjs`), JS는 대체 경로만. About/Privacy에 원본 HTML 링크 생김.
+  - 980px 이하에서 푸터 Operations(About/Contact/Privacy) 칸이 숨겨지던 CSS 수정 → 모바일에서도 표시.
+  - 현재 섹션 메뉴 `aria-current` 표시.
+  - `/tools/`에 전체 64개 도구 목록(`tools/build-tool-index.mjs`) + 성장·ALT 허브 행 추가. 메인 "42 tools" → "64 tools / 42 calculators + 22 workflows", 전문 워크스테이션 7개 링크 추가.
+  - 계산기의 가이드/레퍼런스 허브 링크 18개를 해당 문서로 교체, 링크가 없던 계산기 20개에 "Method context" 링크 추가.
+- 콘텐츠 보강(얇은 페이지/의도 중복 정리):
+  - 레퍼런스: Weibull(표 수정—Formula 열에 단위가 있던 오류, 항목 12개, β 해석, 예제, 추정법), Availability(Achieved availability, 용도 구분, 예제, OEE와 차이), MRO(가변 리드타임 SS, 보유비용, z표, 예제, 간헐수요 한계), KPI(항목 8개 추가, 선행/후행, 경계 결정, 예제).
+  - 가이드: OEE(6대 손실, 예제, 측정 실수), MRO 안전재고(세분화, 보험 예비품 산정, 회전율 해석), Repair vs Replace(교체 신호, 예제+민감도, 할인 모델 시점), 다운타임 비용(항목표, 예제, 시간당 비용 한계), Weibull(분석 절차, 예제), RBD(예제, 축약 절차).
+  - 허브: 경제성·MRO·정비·신뢰성 허브에 "질문별 도구" 표, ALT·CMMS·NFF·성장·운전프로파일 허브에 선택/순서 안내.
+  - 계산기 12개에 인접 도구와의 차이 설명(LTD vs ROP, Ao vs Ai, RAV vs per asset, EOQ 범위, k-of-n vs parallel 등).
+  - About에 검증 절차와 사이트 구성 추가.
+  - 모든 예제 수치는 직접 계산해 검증.
+- SEO 파일: `_config.yml` exclude(handover/README/research/QA·빌드 스크립트 비공개), sitemap에 lastmod, 전 페이지 og:image(1200×630 `assets/icons/og-image.png`)·og:site_name·twitter:card, llms.txt 전체 110 URL로 재생성.
+- CSS: 본문 표(.prose>table) 스타일·모바일 가로 스크롤, /tools/ 목록 그리드, 메인 전문 워크스테이션 칩.
+- QA 결과: QA 스크립트 6개(내부 포함 8개) PASS, JS 문법 PASS, 자체 링크 검사 깨진 링크 0·sitemap 110 일치. 로컬 Chrome 렌더 21페이지 × 1440/1024/768/390px: 가로 넘침 0, H1 1개, 모바일 Privacy 링크 표시, 콘솔 오류 0. 계산기 동작 확인(OEE 79.17%/초과 차단, Arrhenius 95.998/섭씨 차단, Safety 31 units).
+- 디렉터리 뱃지 블록: 변경 없음(푸터 이후 바이트 동일 확인).
+- 남은 HIGH 위험: 0.
+- 남은 MEDIUM 위험: GA4 동의 관리 미구현(대상 지역 결정 필요). 저장소 공개 상태라 handover/research가 GitHub에서 보임(완전 비공개는 저장소 비공개 + Pages 유료 플랜 필요).
+- 남은 LOW 위험: 계산기 상단 "Input definitions" 안내문은 4종 공통 문구(오류 아님). Repair vs Replace는 비할인 단순 비교(페이지에 명시).
+- 다음 추천 작업: GSC에서 색인 안 된 4개 URL 재요청, 2~4주 후 노출/색인 재확인.
+- commit: (이 기록과 같은 커밋)

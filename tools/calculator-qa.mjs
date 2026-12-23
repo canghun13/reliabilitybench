@@ -25,5 +25,10 @@ if(configs.achievedGrowthMtbf.valid({testTime:1500,failures:8.5,beta:.4})) error
 if(configs.arrheniusAcceleration.valid({useTemp:300,stressTemp:300,activationEnergy:.7,useExposure:10000})) errors.push('arrheniusAcceleration: equal test and use temperatures are not rejected');
 if(configs.inversePowerAcceleration.calc({useStress:1,stressStress:2,stressExponent:1e100,useExposure:10000})!==null) errors.push('inversePowerAcceleration: overflow is not rejected');
 if(configs.temperatureHumidityAcceleration.valid({useTemp:298,stressTemp:358,useHumidity:40,stressHumidity:101,activationEnergy:.7,humidityExponent:2.7,useExposure:10000})) errors.push('temperatureHumidityAcceleration: humidity above 100% is not rejected');
+if(configs.oee.valid({planned:8,downtime:1,ideal:.6,total:800,good:760})) errors.push('oee: performance above 100% is not rejected');
+if(!configs.oee.valid({planned:8,downtime:1,ideal:.525,total:800,good:760})) errors.push('oee: exactly 100% performance is wrongly rejected');
+if(configs.arrheniusAcceleration.valid({useTemp:25,stressTemp:85,activationEnergy:.7,useExposure:10000})) errors.push('arrheniusAcceleration: Celsius-looking temperatures are not rejected');
+if(configs.temperatureHumidityAcceleration.valid({useTemp:25,stressTemp:85,useHumidity:40,stressHumidity:85,activationEnergy:.7,humidityExponent:2.7,useExposure:10000})) errors.push('temperatureHumidityAcceleration: Celsius-looking temperatures are not rejected');
+if(!configs.safetyStock.calc({z:1.65,std:4,lead:21}).roundUp) errors.push('safetyStock: display is not rounded up to whole units');
 if(configs.coffinMansonAcceleration.valid({useRange:120,stressRange:40,rangeExponent:2,useCycles:10000})) errors.push('coffinMansonAcceleration: lower accelerated temperature range is not rejected');
 console.log(`Calculator QA tested ${calcIds.length} calculators: normal samples, zero, extreme values, required units, reset handler, content sections, and formula outputs.`);if(errors.length){console.error(errors.join('\n'));process.exit(1);}console.log('PASS: calculator engine initialization, validation guards, formulas, results, units, reset, and content coverage.');

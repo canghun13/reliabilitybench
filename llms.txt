@@ -1,104 +1,130 @@
 # ReliabilityBench
 
-ReliabilityBench is a static educational engineering workbench at https://reliabilitybench.com/.
+> Static engineering workbench at https://reliabilitybench.com/ with calculators, workflow tools, guides, and formula references for reliability engineering, maintenance performance, asset and downtime economics, and MRO spare-parts planning.
 
-## Scope
+Calculator inputs run locally in the visitor's browser. Results are general decision support, not site-specific engineering, financial, safety, legal, or compliance advice. Link to the canonical URL when referencing a page, and keep the stated formula assumptions and limits when summarizing a calculator.
 
-The site provides practical calculators, guides, and technical references for reliability engineering, maintenance performance, asset and downtime economics, and MRO spare-parts planning. Calculator inputs run locally in the visitor's browser. Results are general decision support, not site-specific engineering, financial, safety, legal, or compliance advice.
+## Workstation hubs
 
-## Primary sections
+- [ReliabilityBench | Reliability & Maintenance Engineering Workbench](https://reliabilitybench.com/): Practical reliability, maintenance, downtime economics, and MRO spare-parts calculators with engineering context.
+- [Reliability and Maintenance Guides](https://reliabilitybench.com/guides/): Practical guides for reliability growth, maintenance planning, availability, Weibull analysis, economics, and MRO planning.
+- [Reliability and Maintenance Reference](https://reliabilitybench.com/reference/): Formula and definition reference for reliability growth, maintenance KPIs, availability, Weibull analysis, and MRO inventory.
+- [Reliability and Maintenance Tools](https://reliabilitybench.com/tools/): Industrial reliability calculators and maintenance workflow tools with transparent methods, assumptions, and operating context.
+- [Accelerated Life Testing Calculators](https://reliabilitybench.com/tools/accelerated-life-testing/): Calculate Arrhenius, inverse power law, temperature-humidity, and Coffin-Manson acceleration factors and equivalent test exposure.
+- [CMMS Data Readiness Tools](https://reliabilitybench.com/tools/cmms-data-readiness/): Audit asset records, work-order closeout quality, failure-code structure, and CMMS migration readiness with practical workflow tools.
+- [Asset and Downtime Economics Tools](https://reliabilitybench.com/tools/economics/): Practical calculators for downtime consequence, maintenance investment, repair decisions, and asset cost normalization.
+- [Equipment Operating Profile Analysis Tools](https://reliabilitybench.com/tools/equipment-operating-profile-analysis/): Analyze machine state logs, load profiles, threshold excursions, and process-variable rate changes in your browser.
+- [Intermittent Fault & NFF Investigation Tools](https://reliabilitybench.com/tools/intermittent-fault-investigation/): Capture intermittent fault evidence, screen repeated patterns and no-fault-found history, and draft controlled reproduction plans.
+- [Intermittent Spare-Parts Forecasting Tools](https://reliabilitybench.com/tools/intermittent-spare-parts-forecasting/): A private browser workbench for classifying, forecasting, backtesting, and governing intermittent MRO spare-parts demand.
+- [J1939 Capture Diagnostics Tools](https://reliabilitybench.com/tools/j1939-capture-diagnostics/): Review J1939 PGN filters, whole DM1 payloads, BAM packet integrity and address-claim history locally without a DBC file.
+- [Maintenance Planning and Performance Tools](https://reliabilitybench.com/tools/maintenance/): Maintenance planning, scheduling, execution, OEE, and backlog calculators for work-management decisions.
+- [MRO Spare Parts Planning Tools](https://reliabilitybench.com/tools/mro/): MRO inventory calculators for lead-time demand, reorder points, safety stock, EOQ, inventory movement, and intermittent-demand forecasting.
+- [Reliability Growth Tools and Duane Calculators](https://reliabilitybench.com/tools/reliability-growth/): Plan reliability growth test time, project MTBF, estimate Duane slope, and calculate achieved end-of-test MTBF.
+- [Reliability Engineering Tools](https://reliabilitybench.com/tools/reliability/): Reliability engineering calculators for growth testing, life data, failure exposure, mission probability, architecture, and availability.
 
-- https://reliabilitybench.com/tools/ — calculator workbench
-- https://reliabilitybench.com/tools/reliability/ — failure, life, mission, architecture, and availability
-- https://reliabilitybench.com/tools/maintenance/ — maintenance execution and performance
-- https://reliabilitybench.com/tools/economics/ — downtime and asset economics
-- https://reliabilitybench.com/tools/mro/ — MRO replenishment and inventory planning
-- https://reliabilitybench.com/guides/ — independent engineering guides
-- https://reliabilitybench.com/reference/ — formulas and definitions reference
+## Calculators and workflow tools
 
-## Use and attribution
+- [Achieved Reliability Growth MTBF Calculator](https://reliabilitybench.com/tools/achieved-reliability-growth-mtbf-calculator.html): Calculate end-of-test instantaneous MTBF from cumulative test time, failures, and a fitted Duane growth slope.
+- [Arrhenius Acceleration Factor Calculator](https://reliabilitybench.com/tools/arrhenius-acceleration-factor-calculator.html): Calculate an Arrhenius acceleration factor and equivalent accelerated test time from use temperature, stress temperature, and activation energy.
+- [Asset ID Convention Builder](https://reliabilitybench.com/tools/asset-id-convention-builder.html): Build consistent CMMS asset IDs from stable site, area, system, asset-type, and sequence codes.
+- [Asset Register Completeness Checker](https://reliabilitybench.com/tools/asset-register-completeness-checker.html): Check asset-register field completeness, identify the largest record gaps, and prepare a targeted CMMS cleanup queue.
+- [B10 Life Calculator](https://reliabilitybench.com/tools/b10-life-calculator.html): Calculate B10 life from Weibull characteristic life and shape parameter for reliability engineering decisions.
+- [CMMS Migration Readiness Planner](https://reliabilitybench.com/tools/cmms-migration-readiness-planner.html): Identify CMMS migration blockers and generate a phased governance, mapping, testing, reconciliation, and cutover plan.
+- [Coffin-Manson Acceleration Factor Calculator](https://reliabilitybench.com/tools/coffin-manson-acceleration-factor-calculator.html): Calculate a thermal-cycle acceleration factor and equivalent cycles using a reduced Coffin-Manson temperature-range model.
+- [Croston, SBA & TSB Forecast Calculator](https://reliabilitybench.com/tools/croston-sba-tsb-forecast-calculator.html): Compare historical mean, Croston, SBA, and TSB level forecasts for intermittent spare-parts demand in your browser.
+- [Downtime Cost Calculator | Lost Production Cost](https://reliabilitybench.com/tools/downtime-cost-calculator.html): Calculate direct downtime cost from lost contribution, labor and recovery, materials, and other event costs.
+- [Duane MTBF Projection Calculator](https://reliabilitybench.com/tools/duane-mtbf-projection-calculator.html): Project cumulative and instantaneous MTBF at a future test time with a baseline point and Duane growth slope.
+- [Economic Order Quantity Calculator](https://reliabilitybench.com/tools/economic-order-quantity-calculator.html): Calculate EOQ from annual demand, ordering cost, and annual holding cost per unit.
+- [Equipment Load Profile Analyzer](https://reliabilitybench.com/tools/equipment-load-profile-analyzer.html): Build a time-at-load histogram from equally spaced equipment load readings, including idle and overload exposure.
+- [Expected Failures Calculator](https://reliabilitybench.com/tools/expected-failures-calculator.html): Estimate expected failures from population size, constant failure rate, and exposure time.
+- [Failure Code Taxonomy Builder](https://reliabilitybench.com/tools/failure-code-taxonomy-builder.html): Build separate CMMS problem, cause, and remedy pick lists for consistent maintenance failure records.
+- [Failure Rate Calculator | Failures per Operating Hour](https://reliabilitybench.com/tools/failure-rate-calculator.html): Calculate observed failure rate from failures and operating exposure, and understand its relationship to MTBF.
+- [Forecast Value Added Auditor](https://reliabilitybench.com/tools/forecast-value-added-auditor.html): Measure whether judgmental spare-parts forecast overrides improved or worsened absolute error and bias.
+- [Weibull Hazard Rate Calculator](https://reliabilitybench.com/tools/hazard-rate-calculator.html): Calculate age-specific Weibull hazard rate from shape, characteristic life, and item age.
+- [Intermittent Demand Backtest Comparator](https://reliabilitybench.com/tools/intermittent-demand-backtest-comparator.html): Run an expanding rolling-origin backtest for historical mean, Croston, SBA, and TSB intermittent-demand forecasts.
+- [Intermittent Demand Pattern Classifier](https://reliabilitybench.com/tools/intermittent-demand-pattern-classifier.html): Classify spare-parts demand as smooth, intermittent, erratic, or lumpy with transparent ADI and CV squared calculations.
+- [Intermittent Fault Event Report Builder](https://reliabilitybench.com/tools/intermittent-fault-event-report-builder.html): Build a structured intermittent fault event report and expose missing operating-context evidence before troubleshooting.
+- [Intermittent Fault Pattern Analyzer](https://reliabilitybench.com/tools/intermittent-fault-pattern-analyzer.html): Count repeated intermittent fault signatures by unit, operating phase, fault code, and recovery without claiming causation.
+- [Intermittent Fault Reproduction Plan Builder](https://reliabilitybench.com/tools/intermittent-fault-reproduction-plan-builder.html): Draft a bounded intermittent fault reproduction plan with baseline, trigger stages, instrumentation, repetitions, restoration, and stop criteria.
+- [Inventory Turnover Calculator](https://reliabilitybench.com/tools/inventory-turnover-calculator.html): Calculate annual MRO inventory turnover from issue value and average inventory value.
+- [Inverse Power Law Acceleration Calculator](https://reliabilitybench.com/tools/inverse-power-law-acceleration-calculator.html): Calculate an inverse power law acceleration factor and equivalent exposure from use stress, accelerated stress, and stress-life exponent.
+- [J1939 Address Claim Analyzer](https://reliabilitybench.com/tools/j1939-address-claim-analyzer.html): Analyze J1939 Address Claimed capture history for multiple NAMEs at one source address, address movement and Cannot Claim events.
+- [J1939 BAM Capture Checker](https://reliabilitybench.com/tools/j1939-bam-capture-checker.html): Find missing, duplicate and out-of-order J1939 BAM packets in candump or CSV captures and reassemble only consistent observed payloads.
+- [J1939 DM1 Payload Decoder](https://reliabilitybench.com/tools/j1939-dm1-payload-decoder.html): Decode a complete J1939 DM1 payload into lamp fields and multiple SPN, FMI, OC and CM records without a DBC file or upload.
+- [J1939 PGN Filter Mask Checker](https://reliabilitybench.com/tools/j1939-pgn-filter-mask-checker.html): Derive a PDU1 or PDU2 PGN mask and test multiple 29-bit CAN IDs with optional source, priority and destination matching.
+- [K-out-of-N Reliability Calculator](https://reliabilitybench.com/tools/k-out-of-n-reliability-calculator.html): Calculate reliability for an independent K-out-of-N redundant system.
+- [Lead-Time Demand Calculator](https://reliabilitybench.com/tools/lead-time-demand-calculator.html): Calculate expected spare-parts demand during supplier lead time before safety-stock buffers.
+- [Lifecycle Maintenance Cost Calculator](https://reliabilitybench.com/tools/lifecycle-maintenance-cost-calculator.html): Estimate undiscounted lifecycle maintenance cost with annual cost escalation.
+- [Lost Production Calculator](https://reliabilitybench.com/tools/lost-production-calculator.html): Calculate unrecovered production output from downtime, nominal rate, and catch-up capacity.
+- [Machine State Log Analyzer](https://reliabilitybench.com/tools/machine-state-log-analyzer.html): Calculate runtime, downtime state durations, starts, stops, and transitions from a pasted machine state log.
+- [Maintenance Backlog Calculator | Weeks of Work](https://reliabilitybench.com/tools/maintenance-backlog-calculator.html): Calculate maintenance backlog in weeks from ready labor hours and available weekly maintenance capacity.
+- [Maintenance Cost per Asset Calculator](https://reliabilitybench.com/tools/maintenance-cost-per-asset-calculator.html): Calculate annual maintenance cost per maintained asset for scope-consistent benchmark analysis.
+- [Maintenance Cost as Percent of RAV Calculator](https://reliabilitybench.com/tools/maintenance-cost-rav-calculator.html): Calculate annual maintenance cost as a percentage of replacement asset value.
+- [Maintenance Planning Accuracy Calculator](https://reliabilitybench.com/tools/maintenance-planning-accuracy-calculator.html): Calculate a declared planned-versus-actual maintenance labor estimate accuracy measure.
+- [Maintenance ROI Calculator | Improvement Payback](https://reliabilitybench.com/tools/maintenance-roi-calculator.html): Calculate simple maintenance improvement ROI and payback from initial investment, annual benefit, and recurring cost.
+- [MTBF Calculator | Mean Time Between Failures](https://reliabilitybench.com/tools/mtbf-calculator.html): Calculate MTBF from total operating time and failure count, with formula, example, and reliability engineering limits.
+- [MTTF Calculator | Mean Time to Failure](https://reliabilitybench.com/tools/mttf-calculator.html): Calculate mean time to failure for non-repairable units from total operating time and failures.
+- [MTTR Calculator | Mean Time to Repair](https://reliabilitybench.com/tools/mttr-calculator.html): Calculate MTTR from active repair time and completed repairs, with method, example, and maintainability notes.
+- [NFF & Rogue Unit History Screener](https://reliabilitybench.com/tools/no-fault-found-history-screener.html): Screen no-fault-found outcomes, target-unit event concentration, and symptom recurrence after component swaps against a declared local threshold.
+- [OEE Calculator | Overall Equipment Effectiveness](https://reliabilitybench.com/tools/oee-calculator.html): Calculate OEE from planned time, downtime, ideal cycle time, total production, and good units.
+- [Operational Availability Calculator](https://reliabilitybench.com/tools/operational-availability-calculator.html): Calculate operational availability including repair and logistics or administrative delay time.
+- [Parallel System Reliability Calculator](https://reliabilitybench.com/tools/parallel-system-reliability-calculator.html): Calculate parallel system reliability for 2–100 independent paths. Compare system success, failure probability, and gain over the best single path.
+- [Planned Maintenance Percentage Calculator](https://reliabilitybench.com/tools/planned-maintenance-percentage-calculator.html): Calculate planned maintenance percentage from planned and total maintenance labor hours.
+- [Preventive Maintenance Compliance Calculator](https://reliabilitybench.com/tools/preventive-maintenance-compliance-calculator.html): Calculate PM compliance from preventive maintenance work orders completed within the allowed due window.
+- [Process Variable Rate-of-Change Screener](https://reliabilitybench.com/tools/process-variable-rate-of-change-screener.html): Screen timestamped process readings for rise and fall rates beyond user-declared limits.
+- [Reliability Growth Slope Calculator | Duane Beta](https://reliabilitybench.com/tools/reliability-growth-slope-calculator.html): Estimate the Duane reliability growth slope beta from two cumulative test-time and cumulative-MTBF observations.
+- [Reliability Growth Test Time Calculator](https://reliabilitybench.com/tools/reliability-growth-test-time-calculator.html): Estimate total and additional reliability growth test time from baseline MTBF, target MTBF, and Duane slope.
+- [Reliability Probability Calculator | Mission Reliability](https://reliabilitybench.com/tools/reliability-probability-calculator.html): Calculate constant-rate reliability probability for a mission time using R(t)=e^-λt.
+- [Reliability to MTBF Calculator](https://reliabilitybench.com/tools/reliability-to-mtbf-calculator.html): Convert a target mission reliability and mission duration to required MTBF under an exponential model.
+- [Repair vs Replace Calculator | Asset Decision](https://reliabilitybench.com/tools/repair-vs-replace-calculator.html): Compare simple study-period repair cost against replacement and operating savings for an asset decision.
+- [Safety Stock Calculator | MRO Service Buffer](https://reliabilitybench.com/tools/safety-stock-calculator.html): Calculate safety stock from service factor, daily demand variation, and fixed replenishment lead time.
+- [Schedule Compliance Calculator | Maintenance Planning](https://reliabilitybench.com/tools/schedule-compliance-calculator.html): Calculate maintenance schedule compliance from work orders completed in the original schedule window.
+- [Series System Reliability Calculator](https://reliabilitybench.com/tools/series-system-reliability-calculator.html): Calculate three-component series system reliability when every component must operate for system success.
+- [Spare Parts Reorder Point Calculator | MRO Inventory](https://reliabilitybench.com/tools/spare-parts-reorder-point-calculator.html): Calculate a spare parts reorder point from average demand, replenishment lead time, and safety stock.
+- [Stockout-Censored Demand Auditor](https://reliabilitybench.com/tools/stockout-censored-demand-auditor.html): Flag spare-parts sales periods that cannot be treated as observed demand because inventory was stocked out.
+- [System Availability Calculator | MTBF and MTTR](https://reliabilitybench.com/tools/system-availability-calculator.html): Calculate inherent system availability from MTBF and MTTR with interpretation and limitations.
+- [Temperature-Humidity Acceleration Calculator](https://reliabilitybench.com/tools/temperature-humidity-acceleration-calculator.html): Calculate a combined temperature-humidity acceleration factor and equivalent test time using Arrhenius and humidity power terms.
+- [Threshold Excursion Duration Analyzer](https://reliabilitybench.com/tools/threshold-excursion-duration-analyzer.html): Calculate below-limit and above-limit event duration from timestamped process or equipment readings.
+- [Weibull Reliability Calculator](https://reliabilitybench.com/tools/weibull-reliability-calculator.html): Calculate survival probability from Weibull characteristic life, shape, and mission time with engineering interpretation.
+- [Work Order Closeout Quality Checker](https://reliabilitybench.com/tools/work-order-closeout-quality-checker.html): Review maintenance work-order closeout fields and note specificity before records enter reliability analysis.
+- [Wrench Time Calculator | Maintenance Labor](https://reliabilitybench.com/tools/wrench-time-calculator.html): Calculate wrench time as direct hands-on maintenance work divided by paid maintenance labor time.
 
-## Reliability growth and Duane model
+## Guides
 
-- https://reliabilitybench.com/tools/reliability-growth/
-- https://reliabilitybench.com/tools/reliability-growth-test-time-calculator.html
-- https://reliabilitybench.com/tools/duane-mtbf-projection-calculator.html
-- https://reliabilitybench.com/tools/reliability-growth-slope-calculator.html
-- https://reliabilitybench.com/tools/achieved-reliability-growth-mtbf-calculator.html
-- https://reliabilitybench.com/guides/reliability-growth-and-duane-model.html
-- https://reliabilitybench.com/reference/duane-reliability-growth-formulas.html
+- [Accelerated Life Testing Model Selection Guide](https://reliabilitybench.com/guides/accelerated-life-testing-model-selection.html): Choose among Arrhenius, inverse power, temperature-humidity, and Coffin-Manson acceleration models without confusing exposure translation with proof.
+- [CMMS Data Readiness and Record Quality Guide](https://reliabilitybench.com/guides/cmms-data-readiness.html): A practical workflow for asset-register quality, work-order closeout, failure-code governance, and controlled CMMS migration.
+- [How to Calculate Downtime Cost](https://reliabilitybench.com/guides/downtime-cost-framework.html): A practical framework for calculating downtime cost without double-counting revenue, margin, and recovery costs.
+- [How to Calculate Equipment Availability](https://reliabilitybench.com/guides/equipment-availability-guide.html): A practical guide to inherent, achieved, and operational equipment availability calculations.
+- [Equipment Operating Profile Analysis Guide](https://reliabilitybench.com/guides/equipment-operating-profile-analysis.html): A practical workflow for reconstructing machine states, load exposure, threshold excursions, and rapid process changes.
+- [Intermittent Fault & No-Fault-Found Investigation Guide](https://reliabilitybench.com/guides/intermittent-fault-investigation.html): A practical workflow for preserving intermittent fault evidence, reviewing NFF history, and preparing controlled reproduction tests.
+- [Intermittent Spare-Parts Forecasting Guide](https://reliabilitybench.com/guides/intermittent-spare-parts-forecasting.html): A practical MRO workflow for auditing sparse demand, selecting a baseline, backtesting it, and governing planner overrides.
+- [J1939 Capture Review: PGN Filters, BAM, DM1 and Address Claims](https://reliabilitybench.com/guides/j1939-capture-diagnostics.html): A practical offline J1939 capture review workflow: verify message selection, preserve transport evidence, decode whole DM1 payloads and review NAME history.
+- [Maintenance Planning and Scheduling Guide](https://reliabilitybench.com/guides/maintenance-planning-and-scheduling.html): Use schedule compliance, PM compliance, planned maintenance percentage, wrench time, and planning accuracy together.
+- [MRO Safety Stock Planning Guide](https://reliabilitybench.com/guides/mro-safety-stock-planning.html): Plan MRO safety stock using demand variability, lead time, service consequences, and criticality.
+- [MTBF vs MTTF vs MTTR Explained](https://reliabilitybench.com/guides/mtbf-mttf-mttr-explained.html): A practical guide to the different meanings, uses, and limits of MTBF, MTTF, and MTTR.
+- [OEE Loss Categories Explained](https://reliabilitybench.com/guides/oee-loss-categories.html): Understand availability, performance, and quality losses before using OEE to drive maintenance actions.
+- [Reliability Block Diagrams Explained](https://reliabilitybench.com/guides/reliability-block-diagrams-explained.html): Learn how to build and interpret reliability block diagrams for series, parallel, and redundant systems.
+- [Reliability Growth and the Duane Model Guide](https://reliabilitybench.com/guides/reliability-growth-and-duane-model.html): Understand Duane reliability growth curves, cumulative and instantaneous MTBF, test planning, and interpretation limits.
+- [Repair vs Replace Decision Framework](https://reliabilitybench.com/guides/repair-vs-replace-framework.html): A reliability and economics framework for repair-versus-replace decisions.
+- [Understanding Weibull Analysis](https://reliabilitybench.com/guides/weibull-analysis-explained.html): Understand Weibull shape, characteristic life, censored data, and reliability interpretation for engineering decisions.
 
-## Accelerated life testing and acceleration models
+## Reference
 
-- https://reliabilitybench.com/tools/accelerated-life-testing/
-- https://reliabilitybench.com/tools/arrhenius-acceleration-factor-calculator.html
-- https://reliabilitybench.com/tools/inverse-power-law-acceleration-calculator.html
-- https://reliabilitybench.com/tools/temperature-humidity-acceleration-calculator.html
-- https://reliabilitybench.com/tools/coffin-manson-acceleration-factor-calculator.html
-- https://reliabilitybench.com/guides/accelerated-life-testing-model-selection.html
-- https://reliabilitybench.com/reference/accelerated-life-testing-formulas.html
+- [Accelerated Life Testing Formulas Reference](https://reliabilitybench.com/reference/accelerated-life-testing-formulas.html): Formula reference for Arrhenius, inverse power law, temperature-humidity, and reduced Coffin-Manson acceleration factors.
+- [Availability Definitions Reference](https://reliabilitybench.com/reference/availability-definitions.html): Reference definitions for inherent, achieved, operational, and production availability.
+- [CMMS Data Quality Fields Reference](https://reliabilitybench.com/reference/cmms-data-quality-fields.html): Reference definitions for asset identity, hierarchy, work-order closeout, failure codes, migration controls, and data-quality dimensions.
+- [Duane Reliability Growth Formulas Reference](https://reliabilitybench.com/reference/duane-reliability-growth-formulas.html): Formula reference for Duane cumulative MTBF, instantaneous MTBF, growth slope, test time, and achieved MTBF.
+- [Intermittent Demand Forecasting Methods Reference](https://reliabilitybench.com/reference/intermittent-demand-methods.html): Definitions and formulas for ADI, CV squared, Croston, SBA, TSB, rolling-origin error, censoring, and forecast value added.
+- [Intermittent Fault & NFF Data Field Reference](https://reliabilitybench.com/reference/intermittent-fault-data-fields.html): Definitions, ratios, and scope notes for intermittent fault events, no-fault-found history, repeated signatures, and reproduction plans.
+- [J1939 Capture Fields and Input Formats](https://reliabilitybench.com/reference/j1939-capture-fields.html): Reference for this workbench’s J1939 CAN ID, DM1 payload, BAM sequence, NAME fields, accepted capture formats and deliberate limitations.
+- [Maintenance KPI Formulas Reference](https://reliabilitybench.com/reference/maintenance-kpi-formulas.html): Reference formulas and definitions for MTBF, MTTR, backlog, OEE, maintenance ROI, and related maintenance KPIs.
+- [Maintenance Planning Metrics Reference](https://reliabilitybench.com/reference/maintenance-planning-metrics.html): Definitions, formulas, inclusions, exclusions, and comparison cautions for maintenance planning metrics.
+- [MRO Inventory Formulas Reference](https://reliabilitybench.com/reference/mro-inventory-formulas.html): Reference formulas for lead-time demand, reorder point, safety stock, EOQ, and inventory turnover.
+- [Operating Profile Analysis Methods Reference](https://reliabilitybench.com/reference/operating-profile-analysis-methods.html): Definitions and formulas for state duration, time-at-load histograms, threshold excursions, and process-variable rate of change.
+- [Weibull Parameter Reference](https://reliabilitybench.com/reference/weibull-parameter-reference.html): Reference meanings for Weibull shape, characteristic life, reliability, percentile life, and hazard rate.
 
-## Maintenance planning and scheduling
+## About the site
 
-- https://reliabilitybench.com/tools/schedule-compliance-calculator.html
-- https://reliabilitybench.com/tools/preventive-maintenance-compliance-calculator.html
-- https://reliabilitybench.com/tools/planned-maintenance-percentage-calculator.html
-- https://reliabilitybench.com/tools/wrench-time-calculator.html
-- https://reliabilitybench.com/tools/maintenance-planning-accuracy-calculator.html
-- https://reliabilitybench.com/guides/maintenance-planning-and-scheduling.html
-- https://reliabilitybench.com/reference/maintenance-planning-metrics.html
-
-## CMMS data readiness and record quality
-
-- https://reliabilitybench.com/tools/cmms-data-readiness/
-- https://reliabilitybench.com/tools/asset-register-completeness-checker.html
-- https://reliabilitybench.com/tools/asset-id-convention-builder.html
-- https://reliabilitybench.com/tools/work-order-closeout-quality-checker.html
-- https://reliabilitybench.com/tools/failure-code-taxonomy-builder.html
-- https://reliabilitybench.com/tools/cmms-migration-readiness-planner.html
-- https://reliabilitybench.com/guides/cmms-data-readiness.html
-- https://reliabilitybench.com/reference/cmms-data-quality-fields.html
-
-## Intermittent fault and no-fault-found investigation
-
-- https://reliabilitybench.com/tools/intermittent-fault-investigation/
-- https://reliabilitybench.com/tools/intermittent-fault-event-report-builder.html
-- https://reliabilitybench.com/tools/intermittent-fault-pattern-analyzer.html
-- https://reliabilitybench.com/tools/no-fault-found-history-screener.html
-- https://reliabilitybench.com/tools/intermittent-fault-reproduction-plan-builder.html
-- https://reliabilitybench.com/guides/intermittent-fault-investigation.html
-- https://reliabilitybench.com/reference/intermittent-fault-data-fields.html
-
-## Intermittent spare-parts forecast governance
-
-- https://reliabilitybench.com/tools/intermittent-spare-parts-forecasting/
-- https://reliabilitybench.com/tools/stockout-censored-demand-auditor.html
-- https://reliabilitybench.com/tools/intermittent-demand-pattern-classifier.html
-- https://reliabilitybench.com/tools/croston-sba-tsb-forecast-calculator.html
-- https://reliabilitybench.com/tools/intermittent-demand-backtest-comparator.html
-- https://reliabilitybench.com/tools/forecast-value-added-auditor.html
-- https://reliabilitybench.com/guides/intermittent-spare-parts-forecasting.html
-- https://reliabilitybench.com/reference/intermittent-demand-methods.html
-
-## Equipment operating profile analysis
-
-- https://reliabilitybench.com/tools/equipment-operating-profile-analysis/
-- https://reliabilitybench.com/tools/machine-state-log-analyzer.html
-- https://reliabilitybench.com/tools/equipment-load-profile-analyzer.html
-- https://reliabilitybench.com/tools/threshold-excursion-duration-analyzer.html
-- https://reliabilitybench.com/tools/process-variable-rate-of-change-screener.html
-- https://reliabilitybench.com/guides/equipment-operating-profile-analysis.html
-- https://reliabilitybench.com/reference/operating-profile-analysis-methods.html
-
-Link to the canonical URL when referencing a ReliabilityBench page. Preserve formula assumptions and limitations when summarizing a calculator. Do not imply that a generic calculator result is professional advice for a specific site or asset.
-## J1939 capture diagnostics
-
-Passive local interpretation of recorded J1939 frames; no device access, proprietary fault database, or protocol certification.
-
-- https://reliabilitybench.com/tools/j1939-pgn-filter-mask-checker.html
-- https://reliabilitybench.com/tools/j1939-dm1-payload-decoder.html
-- https://reliabilitybench.com/tools/j1939-bam-capture-checker.html
-- https://reliabilitybench.com/tools/j1939-address-claim-analyzer.html
-- https://reliabilitybench.com/tools/j1939-capture-diagnostics/
-- https://reliabilitybench.com/guides/j1939-capture-diagnostics.html
-- https://reliabilitybench.com/reference/j1939-capture-fields.html
+- [About ReliabilityBench | Engineering Tools with Context](https://reliabilitybench.com/about.html): Learn how ReliabilityBench approaches reliability, maintenance, downtime economics, and MRO planning tools.
+- [Contact ReliabilityBench](https://reliabilitybench.com/contact.html): Contact ReliabilityBench with calculator feedback, corrections, or content suggestions.
+- [Privacy Policy](https://reliabilitybench.com/privacy.html): ReliabilityBench privacy policy, including Google Analytics 4 use, cookies, contact email, and user choices.
