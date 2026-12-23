@@ -11,7 +11,7 @@ AdSense 준비 체크리스트 (2026-12-23 기준):
 - [x] 얇은 콘텐츠 정리: 본문 300단어 미만 페이지 70 → 11 (남은 것은 404·연락처·허브 일부)
 - [x] 모바일 레이아웃: 390px 포함 4개 폭에서 가로 넘침 0
 - [ ] 신청 시: `ads.txt`(pub ID 필요), AdSense 코드 삽입, "개인 정보 보호 및 메시지" GDPR 메시지 활성화
-- 참고: 연락처 이메일 `hello@reliabilitybench.com`이 실제 수신되는지는 사용자 확인 사항(코드로 확인 불가).
+- 연락처 이메일: `canghun13@naver.com` (2026-12-23 사용자 지정, 연락처·개인정보·이용약관 3개 페이지). 임의로 바꾸지 말 것.
 
 이 절만 읽으면 현재 상태를 알 수 있도록 매 작업 후 갱신한다. 아래 1~12절은 원래 기획 문서, 그 아래는 날짜별 작업 기록이다.
 
@@ -3176,7 +3176,13 @@ Each screen records primary user and recurring workflow; user problem and search
   - 워크플로 도구 18개(J1939 4개 제외 — 이미 490~670단어): 예시 + 흔한 실수 + FAQ.
   - 가용도 가이드(3가지 가용도 예제, 시간 모델 표), 가이드 허브(읽기 순서), 레퍼런스 허브(질문별 표), 간헐수요 허브(실행 순서).
 - QA 결과: QA 스크립트 6개 PASS, 깨진 링크 0, sitemap 111. 로컬 Chrome 28페이지 × 4개 폭: 넘침 0·H1 1개·콘솔 오류 0. 본문 300단어 미만 페이지 70 → 11.
-- 남은 HIGH 위험: 0. MEDIUM: 0. LOW: 계산기 상단 공통 안내문(4종; "in dimensionless" 같은 어색한 문장은 "Unit: …" 형식으로 수정), 연락처 이메일 수신 여부 미확인.
+- 남은 HIGH 위험: 0. MEDIUM: 0. LOW: 계산기 상단 공통 안내문(4종; "in dimensionless" 같은 어색한 문장은 "Unit: …" 형식으로 수정).
 - 배포 확인: 실사이트 B10 페이지에 시나리오·FAQ·Terms 링크 반영 확인.
 - 다음 추천 작업: 남은 허브 보강, GSC 확인 후 신청 판단.
+- commit: 이 기록과 같은 커밋.
+
+## 2026-12-23 — 연락처 이메일 변경
+
+- 작업 내용: 사용자 요청으로 `hello@reliabilitybench.com` → `canghun13@naver.com` (contact.html, privacy.html, terms.html의 표시 텍스트와 mailto 링크 모두).
+- QA 결과: final-site-qa, qa-check PASS. 사이트에 이전 주소 남은 곳 0.
 - commit: 이 기록과 같은 커밋.
