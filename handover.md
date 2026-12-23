@@ -3143,4 +3143,4 @@ Each screen records primary user and recurring workflow; user problem and search
 - 남은 MEDIUM 위험: GA4 동의 관리 미구현(대상 지역 결정 필요). 저장소 공개 상태라 handover/research가 GitHub에서 보임(완전 비공개는 저장소 비공개 + Pages 유료 플랜 필요).
 - 남은 LOW 위험: 계산기 상단 "Input definitions" 안내문은 4종 공통 문구(오류 아님). Repair vs Replace는 비할인 단순 비교(페이지에 명시).
 - 다음 추천 작업: GSC에서 색인 안 된 4개 URL 재요청, 2~4주 후 노출/색인 재확인.
-- commit: (이 기록과 같은 커밋)
+- commit: `44235f3` (구현) + 이 기록 커밋. 배포 확인: 실사이트에서 /tools/ 64개 목록, 모바일 푸터 Privacy 표시, OEE 성능률 초과 차단 동작, `/handover.md` 404(비공개 처리) 확인.
